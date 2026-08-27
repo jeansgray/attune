@@ -49,9 +49,9 @@ function ProfileCardView({
     <article className="profile-card swipe-profile">
       <ProfileGallery photoUrls={card.profile.photoUrls} alt={card.profile.displayName} />
       <div>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
+        <div className="profile-card-head">
           <div>
-            <h2 style={{ margin: 0 }}>{card.profile.displayName}</h2>
+            <h2>{card.profile.displayName}</h2>
             <p className="meta">
               {card.profile.city ?? "Somewhere"} · battery {card.profile.socialBattery}
             </p>
@@ -180,7 +180,7 @@ export default function DiscoverPage() {
             <h1>Discover</h1>
             <p className="meta">Swipe to connect — ranked by needs fit, not popularity.</p>
           </div>
-          <div className="meta" style={{ textAlign: "right" }}>
+          <div className="quota-box meta">
             {entitlement?.isPlus ? (
               <span className="score">Attune Plus</span>
             ) : (
@@ -189,7 +189,7 @@ export default function DiscoverPage() {
                   {entitlement?.likesRemainingToday ?? "—"} / {entitlement?.dailyLikeLimit ?? 5} likes
                   left today
                 </div>
-                <Link href="/plus" style={{ color: "var(--teal)", fontWeight: 600 }}>
+                <Link className="link-teal" href="/plus">
                   Upgrade for unlimited →
                 </Link>
               </>
@@ -200,13 +200,26 @@ export default function DiscoverPage() {
           <p className="error">
             {error}{" "}
             {error.toLowerCase().includes("plus") || error.toLowerCase().includes("likes per day") ? (
-              <Link href="/plus">Get Attune Plus</Link>
+              <Link className="link-teal" href="/plus">
+                Get Attune Plus
+              </Link>
             ) : null}
           </p>
         ) : null}
-        {loading ? <p className="meta">Tuning your feed…</p> : null}
+        {loading ? <p className="loading-pulse">Tuning your feed…</p> : null}
         {!loading && items.length === 0 ? (
-          <p className="meta">No more profiles right now. Check matches or tweak your needs.</p>
+          <div className="empty-state">
+            <h2>No more profiles right now</h2>
+            <p>Check matches, or tweak your Needs Profile so Discover can rank a better fit.</p>
+            <div className="hero-cta">
+              <Link className="btn" href="/matches">
+                Open matches
+              </Link>
+              <Link className="btn secondary" href="/onboarding">
+                Edit needs
+              </Link>
+            </div>
+          </div>
         ) : null}
 
         {!loading && items.length > 0 ? (
@@ -220,7 +233,7 @@ export default function DiscoverPage() {
           />
         ) : null}
 
-        <p className="meta" style={{ marginTop: "2rem" }}>
+        <p className="meta" style={{ marginTop: "2rem", paddingBottom: "2rem" }}>
           Filter by intent anytime — {Object.values(INTENT_LABELS).join(", ")}.
         </p>
       </main>
@@ -230,7 +243,7 @@ export default function DiscoverPage() {
           <div className="match-modal-card">
             <h2>It’s a match</h2>
             <p className="meta">You and {matchName} both liked each other.</p>
-            <div style={{ display: "flex", gap: "0.6rem", marginTop: "1.25rem" }}>
+            <div className="match-modal-actions">
               <Link className="btn" href="/matches">
                 Open matches
               </Link>

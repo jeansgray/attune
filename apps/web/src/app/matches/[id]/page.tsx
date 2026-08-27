@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { SiteNav } from "@/components/AppNav";
 import { SafetyActions } from "@/components/SafetyActions";
@@ -27,6 +27,7 @@ export default function ChatPage() {
   const [otherUserId, setOtherUserId] = useState<string>("");
   const [body, setBody] = useState("");
   const [error, setError] = useState("");
+  const listRef = useRef<HTMLDivElement>(null);
 
   async function load() {
     const meRes = await api<{ id: string }>("/auth/me");
@@ -48,6 +49,10 @@ export default function ChatPage() {
     load().catch((err) => setError(err instanceof Error ? err.message : "Failed"));
   }, [params.id, router]);
 
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages.length]);
+
   async function send(e: FormEvent) {
     e.preventDefault();
     if (!body.trim()) return;
@@ -68,7 +73,10 @@ export default function ChatPage() {
       <SiteNav authed />
       <main className="container" style={{ paddingBottom: "3rem" }}>
         <div className="page-head">
-          <h1>Chat</h1>
+          <div>
+            <h1>Chat</h1>
+            <p className="meta">Say what you mean — pacing is allowed.</p>
+          </div>
           {otherUserId ? (
             <SafetyActions
               userId={otherUserId}
@@ -77,23 +85,25 @@ export default function ChatPage() {
           ) : null}
         </div>
         {error ? <p className="error">{error}</p> : null}
-        <div className="chat-list" style={{ marginBottom: "1rem" }}>
+        <div className="chat-list" ref={listRef} style={{ marginBottom: "1rem", maxHeight: "55vh", overflow: "auto" }}>
           {messages.map((m) => (
             <div key={m.id} className={`message ${m.senderId === me ? "mine" : "theirs"}`}>
               {m.body}
             </div>
           ))}
           {messages.length === 0 ? (
-            <p className="meta">
-              No messages yet. Icebreaker: what&apos;s your current special interest?
-            </p>
+            <div className="empty-state">
+              <h2>Start gently</h2>
+              <p>Icebreaker: what&apos;s your current special interest?</p>
+            </div>
           ) : null}
         </div>
-        <form onSubmit={send} style={{ display: "flex", gap: "0.6rem" }}>
+        <form className="chat-compose" onSubmit={send}>
           <input
             value={body}
             onChange={(e) => setBody(e.target.value)}
             placeholder="Say what you mean…"
+            aria-label="Message"
           />
           <button className="btn" type="submit">
             Send

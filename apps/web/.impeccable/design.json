@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-27T22:12:36Z",
+  "title": "Design System: Attune",
+  "extensions": {
+    "colorMeta": {
+      "teal": {
+        "role": "primary",
+        "displayName": "Committed Teal",
+        "canonical": "#1a6556",
+        "tonalRamp": [
+          "#0a2a24",
+          "#0f3d34",
+          "#134d41",
+          "#1a6556",
+          "#2a8a74",
+          "#5aaf9a",
+          "#a8d9cb",
+          "#d0ebe3"
+        ]
+      },
+      "teal-mid": {
+        "role": "primary",
+        "displayName": "Teal Mid",
+        "canonical": "#2a8a74",
+        "tonalRamp": [
+          "#0a2a24",
+          "#0f3d34",
+          "#134d41",
+          "#1a6556",
+          "#2a8a74",
+          "#5aaf9a",
+          "#a8d9cb",
+          "#d0ebe3"
+        ]
+      },
+      "teal-hover": {
+        "role": "primary",
+        "displayName": "Teal Hover",
+        "canonical": "#134d41",
+        "tonalRamp": [
+          "#0a2a24",
+          "#0f3d34",
+          "#134d41",
+          "#1a6556",
+          "#2a8a74",
+          "#5aaf9a",
+          "#a8d9cb",
+          "#d0ebe3"
+        ]
+      },
+      "teal-soft": {
+        "role": "primary",
+        "displayName": "Teal Soft",
+        "canonical": "#d0ebe3",
+        "tonalRamp": [
+          "#0a2a24",
+          "#0f3d34",
+          "#134d41",
+          "#1a6556",
+          "#2a8a74",
+          "#5aaf9a",
+          "#a8d9cb",
+          "#d0ebe3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14241c",
+        "tonalRamp": [
+          "#0a1210",
+          "#14241c",
+          "#2a3d34",
+          "#4a5f55",
+          "#6b7f74",
+          "#9aada3",
+          "#c5d4cc",
+          "#e8f0ec"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Sage",
+        "canonical": "#4a5f55",
+        "tonalRamp": [
+          "#0a1210",
+          "#14241c",
+          "#2a3d34",
+          "#4a5f55",
+          "#6b7f74",
+          "#9aada3",
+          "#c5d4cc",
+          "#e8f0ec"
+        ]
+      },
+      "hero-lede": {
+        "role": "neutral",
+        "displayName": "Hero Lede",
+        "canonical": "#354a40",
+        "tonalRamp": [
+          "#0a1210",
+          "#14241c",
+          "#354a40",
+          "#4a5f55",
+          "#6b7f74",
+          "#9aada3",
+          "#c5d4cc",
+          "#e8f0ec"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Sage Field",
+        "canonical": "#e8f0ec",
+        "tonalRamp": [
+          "#8fa89c",
+          "#a8c0b4",
+          "#bfd4cb",
+          "#d5e4dc",
+          "#e8f0ec",
+          "#f2f7f4",
+          "#f4f9f6",
+          "#fafcfb"
+        ]
+      },
+      "bg-deep": {
+        "role": "neutral",
+        "displayName": "Sage Deep",
+        "canonical": "#d5e4dc",
+        "tonalRamp": [
+          "#8fa89c",
+          "#a8c0b4",
+          "#bfd4cb",
+          "#d5e4dc",
+          "#e8f0ec",
+          "#f2f7f4",
+          "#f4f9f6",
+          "#fafcfb"
+        ]
+      },
+      "bg-mist": {
+        "role": "neutral",
+        "displayName": "Sage Mist",
+        "canonical": "#f2f7f4",
+        "tonalRamp": [
+          "#8fa89c",
+          "#a8c0b4",
+          "#bfd4cb",
+          "#d5e4dc",
+          "#e8f0ec",
+          "#f2f7f4",
+          "#f4f9f6",
+          "#fafcfb"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Glass Surface",
+        "canonical": "rgba(255, 255, 255, 0.78)",
+        "tonalRamp": [
+          "#c5d4cc",
+          "#d5e4dc",
+          "#e8f0ec",
+          "#f2f7f4",
+          "#f4f9f6",
+          "rgba(255,255,255,0.78)",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "surface-solid": {
+        "role": "neutral",
+        "displayName": "Solid Surface",
+        "canonical": "#f4f9f6",
+        "tonalRamp": [
+          "#c5d4cc",
+          "#d5e4dc",
+          "#e8f0ec",
+          "#f2f7f4",
+          "#f4f9f6",
+          "#f7fbf9",
+          "#fafcfb",
+          "#ffffff"
+        ]
+      },
+      "sand": {
+        "role": "secondary",
+        "displayName": "Warm Sand",
+        "canonical": "#c9b089",
+        "tonalRamp": [
+          "#5c4e32",
+          "#7a6844",
+          "#9a8458",
+          "#b39a6e",
+          "#c9b089",
+          "#dcc9a8",
+          "#ebe0cc",
+          "#f5efe4"
+        ]
+      },
+      "sand-soft": {
+        "role": "secondary",
+        "displayName": "Sand Wash",
+        "canonical": "rgba(201, 176, 137, 0.28)",
+        "tonalRamp": [
+          "#5c4e32",
+          "#7a6844",
+          "#9a8458",
+          "#b39a6e",
+          "#c9b089",
+          "#dcc9a8",
+          "#ebe0cc",
+          "#f5efe4"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Ink Line",
+        "canonical": "rgba(20, 36, 28, 0.11)",
+        "tonalRamp": [
+          "rgba(20,36,28,0.4)",
+          "rgba(20,36,28,0.28)",
+          "rgba(20,36,28,0.2)",
+          "rgba(20,36,28,0.16)",
+          "rgba(20,36,28,0.11)",
+          "rgba(20,36,28,0.08)",
+          "rgba(20,36,28,0.05)",
+          "rgba(20,36,28,0.03)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Danger Clay",
+        "canonical": "#a83d3d",
+        "tonalRamp": [
+          "#4a1818",
+          "#6e2424",
+          "#8a3030",
+          "#a83d3d",
+          "#c45a5a",
+          "#d98a8a",
+          "#ebc4c4",
+          "#f7e8e8"
+        ]
+      },
+      "on-teal": {
+        "role": "neutral",
+        "displayName": "On Teal",
+        "canonical": "#f4faf7",
+        "tonalRamp": [
+          "#d5e4dc",
+          "#e8f0ec",
+          "#f2f7f4",
+          "#f4f9f6",
+          "#f4faf7",
+          "#f7fcf9",
+          "#fafcfb",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Newsreader family default for brand and titles."
+      },
+      "brand-hero": {
+        "displayName": "Brand Hero",
+        "purpose": "Landing first-viewport Attune wordmark only."
+      },
+      "brand-nav": {
+        "displayName": "Brand Nav",
+        "purpose": "Sticky header wordmark."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings, profile names, price titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default UI and long-form reading."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Single supporting sentence under display type."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels and compact UI captions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-lift",
+        "value": "0 14px 40px rgba(20, 36, 28, 0.09)",
+        "purpose": "Auth panels, profile cards, CTA band, chat compose, match modal."
+      },
+      {
+        "name": "soft-hover",
+        "value": "0 6px 18px rgba(20, 36, 28, 0.06)",
+        "purpose": "Primary button hover, mechanism, match-row hover, featured price."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px rgba(26, 101, 86, 0.28)",
+        "purpose": "Input focus glow paired with teal border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default easing for rises, hovers, and border transitions."
+      },
+      {
+        "name": "rise",
+        "value": "rise 500–700ms var(--ease-out) both (translateY 14px → 0 + fade)",
+        "purpose": "Panel, hero copy, feature, and modal entrance."
+      },
+      {
+        "name": "drift",
+        "value": "drift 18s ease-in-out infinite alternate (scale 1→1.04)",
+        "purpose": "Subtle hero atmosphere motion; disabled under reduced motion."
+      },
+      {
+        "name": "state-fast",
+        "value": "140–160ms var(--ease-out)",
+        "purpose": "Button, chip, nav, and input state changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "collapse",
+        "value": "820px",
+        "purpose": "Grids to one column; hero bottom-aligned; profile card stacks."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Committed teal pill for primary paths (Start matching, Join, Like).",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Start matching</button>",
+      "css": ".ds-btn-primary { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; border: 1px solid transparent; border-radius: 999px; padding: 0.8rem 1.35rem; background: var(--teal, #1a6556); color: #f4faf7; font-family: var(--font-body), \"Helvetica Neue\", sans-serif; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: var(--teal-hover, #134d41); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(20, 36, 28, 0.06); } .ds-btn-primary:focus-visible { outline: 2px solid var(--teal, #1a6556); outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined pill for alternate paths (login, pass, secondary CTA).",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">I have an account</button>",
+      "css": ".ds-btn-secondary { appearance: none; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(20, 36, 28, 0.2); border-radius: 999px; padding: 0.8rem 1.35rem; background: transparent; color: var(--ink, #14241c); font-family: var(--font-body), \"Helvetica Neue\", sans-serif; font-weight: 600; letter-spacing: 0.01em; cursor: pointer; transition: background 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-secondary:hover { background: rgba(255, 255, 255, 0.65); transform: translateY(-1px); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--teal, #1a6556); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-emphasis text pill for Log out and quiet actions.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Log out</button>",
+      "css": ".ds-btn-ghost { appearance: none; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 999px; padding: 0.8rem 0.5rem; background: transparent; color: var(--muted, #4a5f55); font-family: var(--font-body), \"Helvetica Neue\", sans-serif; font-weight: 600; cursor: pointer; transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-ghost:hover { color: var(--ink, #14241c); background: transparent; } .ds-btn-ghost:focus-visible { outline: 2px solid var(--teal, #1a6556); outline-offset: 3px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Outlined danger pill for destructive settings actions.",
+      "html": "<button class=\"ds-btn-danger\" type=\"button\">Delete account</button>",
+      "css": ".ds-btn-danger { appearance: none; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(168, 61, 61, 0.35); border-radius: 999px; padding: 0.8rem 1.35rem; background: transparent; color: var(--danger, #a83d3d); font-family: var(--font-body), \"Helvetica Neue\", sans-serif; font-weight: 600; cursor: pointer; transition: background 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-danger:hover { background: rgba(168, 61, 61, 0.08); } .ds-btn-danger:focus-visible { outline: 2px solid var(--danger, #a83d3d); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field with quiet ink border and teal focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Email</span><input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\" /></label>",
+      "css": ".ds-field { display: block; margin-bottom: 1rem; } .ds-label { display: block; font-family: var(--font-body), \"Helvetica Neue\", sans-serif; font-size: 0.88rem; font-weight: 600; color: var(--muted, #4a5f55); margin-bottom: 0.4rem; } .ds-input { width: 100%; border-radius: 12px; border: 1px solid rgba(20, 36, 28, 0.16); background: #fff; color: var(--ink, #14241c); padding: 0.8rem 0.95rem; font-family: var(--font-body), \"Helvetica Neue\", sans-serif; caret-color: var(--teal, #1a6556); transition: border-color 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-input:focus { outline: none; border-color: rgba(26, 101, 86, 0.55); box-shadow: 0 0 0 3px rgba(26, 101, 86, 0.28); } .ds-input:focus-visible { outline: none; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Selectable pill for needs tags; on state uses teal-soft fill.",
+      "html": "<div class=\"ds-chip-row\"><button class=\"ds-chip\" type=\"button\">Text</button><button class=\"ds-chip ds-chip-on\" type=\"button\">Voice</button></div>",
+      "css": ".ds-chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; } .ds-chip { border: 1px solid rgba(20, 36, 28, 0.14); background: #fff; color: var(--muted, #4a5f55); border-radius: 999px; padding: 0.42rem 0.8rem; cursor: pointer; font-size: 0.9rem; font-family: var(--font-body), \"Helvetica Neue\", sans-serif; transition: background 140ms cubic-bezier(0.22, 1, 0.36, 1), color 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-chip:hover { border-color: rgba(26, 101, 86, 0.28); color: var(--ink, #14241c); } .ds-chip:focus-visible { outline: 2px solid var(--teal, #1a6556); outline-offset: 2px; } .ds-chip-on { background: var(--teal-soft, #d0ebe3); color: var(--teal-hover, #134d41); border-color: rgba(26, 101, 86, 0.35); font-weight: 600; }"
+    },
+    {
+      "name": "Glass Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Frosted surface container for auth, settings, and forms.",
+      "html": "<div class=\"ds-panel\"><h1 class=\"ds-panel-title\">Welcome back</h1><p class=\"ds-panel-meta\">Log in to continue matching on needs.</p></div>",
+      "css": ".ds-panel { width: min(440px, 100%); margin: 2.75rem auto; padding: 1.85rem; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(20, 36, 28, 0.11); border-radius: 18px; box-shadow: 0 14px 40px rgba(20, 36, 28, 0.09); backdrop-filter: blur(10px); color: var(--ink, #14241c); } .ds-panel-title { font-family: var(--font-display), \"Times New Roman\", serif; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.5rem; } .ds-panel-meta { margin: 0; color: var(--muted, #4a5f55); font-family: var(--font-body), \"Helvetica Neue\", sans-serif; font-size: 0.95rem; line-height: 1.45; }"
+    },
+    {
+      "name": "Site Nav",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Sticky frosted header with Newsreader brand and teal Join pill.",
+      "html": "<header class=\"ds-header\"><nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"/\">Attune</a><div class=\"ds-nav-links\"><a href=\"/login\">Log in</a><a class=\"ds-btn-primary ds-nav-join\" href=\"/register\">Join</a></div></nav></header>",
+      "css": ".ds-header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); background: rgba(242, 247, 244, 0.82); border-bottom: 1px solid rgba(20, 36, 28, 0.11); } .ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; width: min(1080px, calc(100% - 2.5rem)); margin: 0 auto; } .ds-brand { font-family: var(--font-display), \"Times New Roman\", serif; font-size: 1.7rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink, #14241c); text-decoration: none; } .ds-nav-links { display: flex; align-items: center; gap: 0.9rem; color: var(--muted, #4a5f55); font-family: var(--font-body), \"Helvetica Neue\", sans-serif; font-size: 0.95rem; font-weight: 500; } .ds-nav-links a { color: inherit; text-decoration: none; padding: 0.35rem 0.15rem; border-bottom: 2px solid transparent; transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-links a:hover { color: var(--ink, #14241c); } .ds-nav-links a:focus-visible { outline: 2px solid var(--teal, #1a6556); outline-offset: 3px; } .ds-btn-primary { appearance: none; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 999px; padding: 0.8rem 1.35rem; background: var(--teal, #1a6556); color: #f4faf7; font-weight: 600; text-decoration: none; } .ds-btn-primary:hover { background: var(--teal-hover, #134d41); } .ds-nav-join { padding: 0.55rem 1.1rem; }"
+    },
+    {
+      "name": "Compatibility Score",
+      "kind": "custom",
+      "refersTo": "chip-on",
+      "description": "Teal tabular score mark used on Discover and mechanism rows.",
+      "html": "<span class=\"ds-score\">94% fit</span>",
+      "css": ".ds-score { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--teal, #1a6556); font-family: var(--font-body), \"Helvetica Neue\", sans-serif; font-weight: 700; font-size: 0.95rem; font-variant-numeric: tabular-nums; } .ds-score:focus-visible { outline: 2px solid var(--teal, #1a6556); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sage Signal Field",
+    "overview": "Attune’s visual world is a calm sage clearing: soft green grounds, a single committed teal signal, and Newsreader carrying the wordmark as the first thing you feel. The product is friends and dating for neurodivergent adults; the UI should read as needs-fit and battery-aware — never as loud swipe theater, purple dating gradients, or hype bravado.\n\nDensity stays open and readable. Surfaces are glassy panels on a fixed atmospheric field. Motion is brief rise-in and gentle hero drift, always honor `prefers-reduced-motion`. Confirmed visual rejections from the shipped craft: purple-on-white / purple-indigo themes, warm cream + terracotta default stacks, broadsheet hairline newspaper layouts, kickers/eyebrows above the brand, inset hero cards, and emoji as decoration.",
+    "keyCharacteristics": [
+      "Soft sage atmospheric grounds with sand wash accents",
+      "Teal as the only committed interactive accent",
+      "Newsreader display brand first; Figtree for body and UI",
+      "Glassy frosted panels with soft ink-tinted shadows",
+      "Full-bleed pill CTAs; no carded hero"
+    ],
+    "rules": [
+      {
+        "name": "The One Teal Rule",
+        "body": "Teal is the only committed accent for actions and selection. Sand warms atmosphere; it never competes for clicks.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sage Field Rule",
+        "body": "Page chrome sits on the fixed sage mist→field→deep stack. Do not flatten to a single solid white or invent a dark theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brand-First Rule",
+        "body": "On the marketing first viewport, “Attune” in Newsreader is the hero. No eyebrow, kicker, or secondary headline may overpower it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two-Voice Rule",
+        "body": "Newsreader for brand and titles; Figtree for everything interactive and long-form. Do not introduce a third family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Full-Bleed Hero Rule",
+        "body": "Marketing hero atmosphere is edge-to-edge. Do not inset it in a card, side panel, or floating media frame.",
+        "section": "layout"
+      },
+      {
+        "name": "The Soft Shadow Rule",
+        "body": "Shadows stay diffuse and ink-tinted. No hard offset drops, neon glows, or stacked multi-shadow stacks outside this vocabulary.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill Action Rule",
+        "body": "Buttons and selectable chips are fully rounded pills. Square or lightly rounded CTAs are out of world.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do lead marketing and chrome with Newsreader “Attune” and one clear supporting sentence.",
+      "Do keep primary actions on committed teal pills; use secondary/ghost for alternate paths.",
+      "Do place app content in glassy panels on the sage field with soft ink shadows.",
+      "Do honor `prefers-reduced-motion` (collapse animations/transitions).",
+      "Do reserve sand for atmospheric wash only."
+    ],
+    "donts": [
+      "Don't add kickers, eyebrows, floating badges, or promo chips over the hero.",
+      "Don't introduce a second accent family (purple, terracotta, neon) or dark-mode invert.",
+      "Don't card the hero or replace the atmospheric field with flat white / stock collage.",
+      "Don't use Inter, Roboto, Arial, or system-ui as display or body.",
+      "Don't treat uppercase stamp lettering or emoji as part of the type system."
+    ]
+  }
+}

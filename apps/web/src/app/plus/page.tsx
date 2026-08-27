@@ -88,11 +88,13 @@ export default function PlusPage() {
       <SiteNav authed />
       <main className="container">
         <div className="panel wide">
-          <h1 style={{ marginTop: 0 }}>Attune Plus</h1>
-          <p className="meta">
-            Freemium friends & dating that respects your battery — upgrade when you want more
-            reach.
-          </p>
+          <div className="plus-hero">
+            <h1>Attune Plus</h1>
+            <p className="meta">
+              Freemium friends & dating that respects your battery — upgrade when
+              you want more reach, not a different personality.
+            </p>
+          </div>
           {success ? <p className="score">Welcome to Plus — your subscription is active.</p> : null}
           {error ? <p className="error">{error}</p> : null}
 
@@ -105,7 +107,7 @@ export default function PlusPage() {
                 </p>
               ) : null}
               <button className="btn secondary" type="button" onClick={() => void portal()}>
-                Manage billing
+                {loading === "portal" ? "Opening…" : "Manage billing"}
               </button>
             </div>
           ) : (
@@ -115,34 +117,41 @@ export default function PlusPage() {
             </p>
           )}
 
-          <ul style={{ paddingLeft: "1.1rem", color: "var(--muted)", lineHeight: 1.7 }}>
+          <ul className="plus-features">
             {PLUS_FEATURES.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
 
           {!entitlement?.isPlus ? (
-            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
-              <button
-                className="btn"
-                type="button"
-                disabled={loading !== null}
-                onClick={() => void checkout("monthly")}
-              >
-                {loading === "monthly"
-                  ? "Starting…"
-                  : `${PLUS_PRODUCTS.monthly.label} · ${PLUS_PRODUCTS.monthly.priceLabel}`}
-              </button>
-              <button
-                className="btn secondary"
-                type="button"
-                disabled={loading !== null}
-                onClick={() => void checkout("yearly")}
-              >
-                {loading === "yearly"
-                  ? "Starting…"
-                  : `${PLUS_PRODUCTS.yearly.label} · ${PLUS_PRODUCTS.yearly.priceLabel} (${PLUS_PRODUCTS.yearly.savingsLabel})`}
-              </button>
+            <div className="pricing-grid">
+              <div className="price-card">
+                <h3>{PLUS_PRODUCTS.monthly.label}</h3>
+                <div className="price">{PLUS_PRODUCTS.monthly.priceLabel}</div>
+                <p className="meta">Flexible — cancel anytime in billing.</p>
+                <button
+                  className="btn secondary"
+                  type="button"
+                  disabled={loading !== null}
+                  onClick={() => void checkout("monthly")}
+                >
+                  {loading === "monthly" ? "Starting…" : "Go monthly"}
+                </button>
+              </div>
+              <div className="price-card featured">
+                <h3>{PLUS_PRODUCTS.yearly.label}</h3>
+                <div className="price">{PLUS_PRODUCTS.yearly.priceLabel}</div>
+                <div className="savings">{PLUS_PRODUCTS.yearly.savingsLabel}</div>
+                <p className="meta">Best value if you&apos;re in for the long slow burn.</p>
+                <button
+                  className="btn"
+                  type="button"
+                  disabled={loading !== null}
+                  onClick={() => void checkout("yearly")}
+                >
+                  {loading === "yearly" ? "Starting…" : "Go yearly"}
+                </button>
+              </div>
             </div>
           ) : null}
         </div>

@@ -165,10 +165,19 @@ export default function OnboardingPage() {
       <SiteNav authed />
       <main className="container">
         <form className="panel wide" onSubmit={finish}>
-          <h1 style={{ marginTop: 0 }}>Build your Attune profile</h1>
-          <p className="meta">
+          <h1>Build your Attune profile</h1>
+          <p className="meta" style={{ marginBottom: "1rem" }}>
             Step {step + 1} of {STEPS.length} — {STEPS[step]}
           </p>
+          <div className="step-progress" aria-hidden>
+            {STEPS.map((label, i) => (
+              <span
+                key={label}
+                className={i < step ? "done" : i === step ? "current" : ""}
+                title={label}
+              />
+            ))}
+          </div>
           {error ? <p className="error">{error}</p> : null}
 
           {step === 0 && (
@@ -339,7 +348,7 @@ export default function OnboardingPage() {
             </>
           )}
 
-          <div style={{ display: "flex", gap: "0.75rem", marginTop: "1.25rem" }}>
+          <div className="form-actions">
             {step > 0 ? (
               <button className="btn secondary" type="button" onClick={() => setStep((s) => s - 1)}>
                 Back

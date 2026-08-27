@@ -44,23 +44,33 @@ export default function RegisterPage() {
       <SiteNav />
       <main className="container">
         <form className="auth-panel" onSubmit={onSubmit}>
-          <h1 style={{ marginTop: 0 }}>Join Attune</h1>
+          <h1>Join Attune</h1>
           <p className="meta">
-            Friends, romance, or both — build a needs profile and match on what matters.
-            You must be {MIN_AGE}+.
+            Friends, romance, or both — build a Needs Profile and match on what
+            matters. You must be {MIN_AGE}+.
           </p>
           {error ? <p className="error">{error}</p> : null}
           <div className="field">
             <label htmlFor="displayName">Display name</label>
-            <input id="displayName" name="displayName" required maxLength={40} />
+            <input id="displayName" name="displayName" required maxLength={40} autoComplete="nickname" />
           </div>
           <div className="field">
             <label htmlFor="email">Email</label>
-            <input id="email" name="email" type="email" required />
+            <input id="email" name="email" type="email" required autoComplete="email" />
           </div>
           <div className="field">
             <label htmlFor="password">Password</label>
-            <input id="password" name="password" type="password" required minLength={8} />
+            <input
+              id="password"
+              name="password"
+              type="password"
+              required
+              minLength={8}
+              autoComplete="new-password"
+            />
+            <p className="meta" style={{ marginTop: "0.35rem" }}>
+              At least 8 characters.
+            </p>
           </div>
           <div className="field">
             <label htmlFor="birthYear">Birth year</label>
@@ -77,11 +87,15 @@ export default function RegisterPage() {
               Attune is for adults {MIN_AGE} and over (born {maxYear} or earlier).
             </p>
           </div>
-          <button className="btn" type="submit" disabled={loading}>
-            {loading ? "Creating…" : "Continue"}
+          <button className="btn" type="submit" disabled={loading} style={{ width: "100%" }}>
+            {loading ? "Creating…" : "Continue to Needs Profile"}
           </button>
           <p className="meta" style={{ marginTop: "1rem" }}>
-            Already have an account? <Link href="/login">Log in</Link>
+            Already have an account? <Link className="link-teal" href="/login">Log in</Link>
+          </p>
+          <p className="meta" style={{ marginTop: "0.75rem", fontSize: "0.85rem" }}>
+            By joining you agree to our <Link className="link-teal" href="/terms">Terms</Link> and{" "}
+            <Link className="link-teal" href="/privacy">Privacy</Link> policies.
           </p>
         </form>
       </main>

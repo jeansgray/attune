@@ -42,12 +42,12 @@ export default function LoginPage() {
       <SiteNav />
       <main className="container">
         <form className="auth-panel" onSubmit={onSubmit}>
-          <h1 style={{ marginTop: 0 }}>Welcome back</h1>
-          <p className="meta">Demo: you@attune.demo / password123</p>
+          <h1>Welcome back</h1>
+          <p className="meta">Sign in to Discover, matches, and your Needs Profile.</p>
           {error ? <p className="error">{error}</p> : null}
           <div className="field">
             <label htmlFor="email">Email</label>
-            <input id="email" name="email" type="email" required defaultValue="you@attune.demo" />
+            <input id="email" name="email" type="email" required autoComplete="email" />
           </div>
           <div className="field">
             <label htmlFor="password">Password</label>
@@ -56,14 +56,17 @@ export default function LoginPage() {
               name="password"
               type="password"
               required
-              defaultValue="password123"
+              autoComplete="current-password"
             />
           </div>
-          <button className="btn" type="submit" disabled={loading}>
+          <button className="btn" type="submit" disabled={loading} style={{ width: "100%" }}>
             {loading ? "Signing in…" : "Log in"}
           </button>
           <p className="meta" style={{ marginTop: "1rem" }}>
-            New here? <Link href="/register">Create an account</Link>
+            New here? <Link className="link-teal" href="/register">Create an account</Link>
+          </p>
+          <p className="meta" style={{ marginTop: "0.75rem", fontSize: "0.85rem" }}>
+            Demo seed: you@attune.demo / password123
           </p>
         </form>
       </main>

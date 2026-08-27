@@ -15,10 +15,22 @@ type MatchRow = {
   lastMessage: { body: string; createdAt: string } | null;
 };
 
+function Avatar({ name, url }: { name: string; url?: string }) {
+  if (url) {
+    return <img className="avatar" src={url} alt="" />;
+  }
+  return (
+    <div className="avatar placeholder" aria-hidden>
+      {(name || "?").slice(0, 1).toUpperCase()}
+    </div>
+  );
+}
+
 export default function MatchesPage() {
   const router = useRouter();
   const [matches, setMatches] = useState<MatchRow[]>([]);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!getToken()) {
@@ -27,7 +39,8 @@ export default function MatchesPage() {
     }
     api<MatchRow[]>("/matches")
       .then(setMatches)
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed"));
+      .catch((err) => setError(err instanceof Error ? err.message : "Failed"))
+      .finally(() => setLoading(false));
   }, [router]);
 
   return (
@@ -41,20 +54,38 @@ export default function MatchesPage() {
           </div>
         </div>
         {error ? <p className="error">{error}</p> : null}
-        <div className="matches-list">
-          {matches.map((m) => (
-            <Link className="match-row" key={m.id} href={`/matches/${m.id}`}>
-              <strong>{m.otherUser.profile?.displayName ?? "Match"}</strong>
-              <div className="meta">
-                battery {m.otherUser.profile?.socialBattery ?? "unknown"}
-                {m.lastMessage ? ` · ${m.lastMessage.body}` : " · Say hello"}
+        {loading ? <p className="loading-pulse">Loading matches…</p> : null}
+        {!loading ? (
+          <div className="matches-list">
+            {matches.map((m) => {
+              const name = m.otherUser.profile?.displayName ?? "Match";
+              const photo = m.otherUser.profile?.photoUrls?.[0];
+              return (
+                <Link className="match-row" key={m.id} href={`/matches/${m.id}`}>
+                  <Avatar name={name} url={photo} />
+                  <div className="match-row-body">
+                    <strong>{name}</strong>
+                    <div className="meta">
+                      battery {m.otherUser.profile?.socialBattery ?? "unknown"}
+                      {m.lastMessage ? ` · ${m.lastMessage.body}` : " · Say hello"}
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+            {matches.length === 0 ? (
+              <div className="empty-state">
+                <h2>No matches yet</h2>
+                <p>Like a few prompts in Discover — mutual likes land here.</p>
+                <div className="hero-cta">
+                  <Link className="btn" href="/discover">
+                    Go to Discover
+                  </Link>
+                </div>
               </div>
-            </Link>
-          ))}
-          {matches.length === 0 ? (
-            <p className="meta">No matches yet — like a few prompts in Discover.</p>
-          ) : null}
-        </div>
+            ) : null}
+          </div>
+        ) : null}
       </main>
     </>
   );

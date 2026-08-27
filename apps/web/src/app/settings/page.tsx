@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SiteNav } from "@/components/AppNav";
@@ -27,7 +28,7 @@ export default function SettingsPage() {
     e.preventDefault();
     setError("");
     if (confirm !== "DELETE") {
-      setError('Type DELETE in the confirmation box to continue.');
+      setError("Type DELETE in the confirmation box to continue.");
       return;
     }
     if (
@@ -57,43 +58,57 @@ export default function SettingsPage() {
       <SiteNav authed />
       <main className="container">
         <div className="panel wide" style={{ marginTop: "2rem" }}>
-          <h1 style={{ marginTop: 0 }}>Settings</h1>
+          <h1>Settings</h1>
           <p className="meta">Signed in as {email || "…"}</p>
 
-          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.4rem" }}>
-            Delete account
-          </h2>
-          <p className="meta">
-            Removes your profile, photos, voice/video prompts, likes, matches, and messages. This
-            cannot be undone. Cancel Attune Plus in Stripe or App Store separately if you subscribed.
-          </p>
-          {error ? <p className="error">{error}</p> : null}
-          <form onSubmit={onDelete}>
-            <div className="field">
-              <label htmlFor="password">Current password</label>
-              <input
-                id="password"
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="confirm">Type DELETE to confirm</label>
-              <input
-                id="confirm"
-                required
-                value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
-                placeholder="DELETE"
-                autoComplete="off"
-              />
-            </div>
-            <button className="btn secondary" type="submit" disabled={busy}>
-              {busy ? "Deleting…" : "Delete my account"}
-            </button>
-          </form>
+          <div className="settings-links">
+            <Link className="btn secondary" href="/onboarding">
+              Edit Needs Profile
+            </Link>
+            <Link className="btn secondary" href="/plus">
+              Attune Plus
+            </Link>
+            <Link className="btn secondary" href="/privacy">
+              Privacy
+            </Link>
+          </div>
+
+          <div className="danger-zone">
+            <h2>Delete account</h2>
+            <p className="meta">
+              Removes your profile, photos, voice/video prompts, likes, matches, and
+              messages. This cannot be undone. Cancel Attune Plus in Stripe or App
+              Store separately if you subscribed.
+            </p>
+            {error ? <p className="error">{error}</p> : null}
+            <form onSubmit={onDelete}>
+              <div className="field">
+                <label htmlFor="password">Current password</label>
+                <input
+                  id="password"
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="confirm">Type DELETE to confirm</label>
+                <input
+                  id="confirm"
+                  required
+                  value={confirm}
+                  onChange={(e) => setConfirm(e.target.value)}
+                  placeholder="DELETE"
+                  autoComplete="off"
+                />
+              </div>
+              <button className="btn danger" type="submit" disabled={busy}>
+                {busy ? "Deleting…" : "Delete my account"}
+              </button>
+            </form>
+          </div>
         </div>
       </main>
     </>
