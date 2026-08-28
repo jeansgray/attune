@@ -94,8 +94,9 @@ export default function RegisterPage() {
             Already have an account? <Link className="link-teal" href="/login">Log in</Link>
           </p>
           <p className="meta" style={{ marginTop: "0.75rem", fontSize: "0.85rem" }}>
-            By joining you agree to our <Link className="link-teal" href="/terms">Terms</Link> and{" "}
-            <Link className="link-teal" href="/privacy">Privacy</Link> policies.
+            By joining you agree to our <Link className="link-teal" href="/terms">Terms</Link>,{" "}
+            <Link className="link-teal" href="/aup">Acceptable Use Policy</Link>, and{" "}
+            <Link className="link-teal" href="/privacy">Privacy Policy</Link>.
           </p>
         </form>
       </main>

@@ -115,6 +115,8 @@ export default function HomePage() {
             <Link href="/privacy">Privacy</Link>
             {" · "}
             <Link href="/terms">Terms</Link>
+            {" · "}
+            <Link href="/aup">Acceptable Use</Link>
           </span>
         </div>
       </footer>

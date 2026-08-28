@@ -71,6 +71,12 @@ export default function SettingsPage() {
             <Link className="btn secondary" href="/privacy">
               Privacy
             </Link>
+            <Link className="btn secondary" href="/terms">
+              Terms
+            </Link>
+            <Link className="btn secondary" href="/aup">
+              Acceptable Use
+            </Link>
           </div>
 
           <div className="danger-zone">

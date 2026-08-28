@@ -7,7 +7,7 @@ export default function PrivacyPage() {
       <SiteNav />
       <main className="container section">
         <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}>Privacy Policy</h1>
-        <p className="meta">Last updated: July 31, 2026</p>
+        <p className="meta">Last updated: August 28, 2026</p>
         <div className="panel wide" style={{ lineHeight: 1.6, color: "var(--muted)" }}>
           <p>
             Attune (“we”) helps neurodivergent adults find compatible connection. This policy
@@ -40,6 +40,8 @@ export default function PrivacyPage() {
           </p>
           <p>
             <Link href="/terms">Terms of Service</Link>
+            {" · "}
+            <Link href="/aup">Acceptable Use Policy</Link>
           </p>
         </div>
       </main>
