@@ -57,11 +57,11 @@ Attune helps neurodivergent adults find friendship and romance. Create a Needs P
 **Keywords:**
 neurodivergent,friendship,dating,autism,adhd,audhd,sensory,compatibility,making friends
 
-**Support URL:** https://YOUR_DOMAIN/  
-**Privacy URL:** https://YOUR_DOMAIN/privacy  
+**Support URL:** https://attune.company/support  
+**Privacy URL:** https://attune.company/privacy  
 
 ## Before review
-- [ ] Replace `privacy@attune.app` with a real inbox
+- [x] Support POC: `support@attune.company` (also `privacy@`, `safety@` on `/support`)
 - [ ] Host production API + web on HTTPS
 - [ ] Turn off `ALLOW_DEV_BILLING` in production
 - [ ] Add real app icon / screenshots (6.7" + 6.5" iPhone)

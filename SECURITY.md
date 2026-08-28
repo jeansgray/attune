@@ -4,7 +4,7 @@ Attune handles dating/friendship profiles, photos, voice/video, messages, and pa
 
 ## Reporting a vulnerability
 
-Email **privacy@attune.app** (replace with your real security inbox) with:
+Email **support@attune.company** with:
 
 - Description and impact
 - Steps to reproduce / PoC (no destructive testing on production without permission)

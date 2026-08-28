@@ -24,7 +24,7 @@ flowchart LR
 1. [Vercel](https://vercel.com) — sign in with GitHub `jeansgray`
 2. [Railway](https://railway.app) — sign in with GitHub
 3. [Stripe](https://dashboard.stripe.com) — create products `attune_plus_monthly` / `attune_plus_yearly`
-4. Custom domain (optional but strongly recommended for ads) — e.g. `attune.app`
+4. Custom domain (optional but strongly recommended for ads) — e.g. `attune.company`
 
 ## 2) Deploy API + database (Railway)
 
@@ -43,7 +43,7 @@ Set Railway variables:
 ```
 JWT_SECRET=<long-random-string>
 JWT_EXPIRES_IN=7d
-CORS_ORIGIN=https://YOUR_VERCEL_DOMAIN,https://attune.app
+CORS_ORIGIN=https://YOUR_VERCEL_DOMAIN,https://attune.company
 WEB_URL=https://YOUR_VERCEL_DOMAIN
 NODE_ENV=production
 ALLOW_DEV_BILLING=false
@@ -99,8 +99,8 @@ Events:
 
 ## 5) Go-live checklist
 
-- [ ] Privacy/terms live at `/privacy` and `/terms`
-- [ ] Replace `privacy@attune.app` with a real inbox
+- [x] Privacy/terms/AUP live at `/privacy`, `/terms`, and `/aup`
+- [x] Support POC at `/support` with `support@attune.company`, `privacy@attune.company`, `safety@attune.company`
 - [ ] `ALLOW_DEV_BILLING=false`
 - [ ] Test register → onboarding → discover → like → match → chat
 - [ ] Test Plus checkout (Stripe test mode first, then live)

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/AppNav";
+import { PRIVACY_EMAIL, SUPPORT_EMAIL } from "@/lib/contact";
 
 export default function PrivacyPage() {
   return (
@@ -32,11 +33,15 @@ export default function PrivacyPage() {
           <h2 style={{ color: "var(--ink)" }}>Your choices</h2>
           <p>
             You can update or delete profile content, cancel subscriptions via Stripe / App Store /
-            Play Store, and delete your account anytime in Settings (or email privacy@attune.app).
+            Play Store, and delete your account anytime in Settings (or email{" "}
+            <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>).
           </p>
           <h2 style={{ color: "var(--ink)" }}>Contact</h2>
           <p>
-            privacy@attune.app — replace with your real support email before App Store submission.
+            Privacy inquiries:{" "}
+            <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>. General support:{" "}
+            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. See also our{" "}
+            <Link href="/support">Support page</Link>.
           </p>
           <p>
             <Link href="/terms">Terms of Service</Link>

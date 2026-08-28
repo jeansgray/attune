@@ -87,7 +87,7 @@ export default function PlusScreen() {
         </>
       ) : null}
       <Text style={styles.legal}>
-        Subscriptions renew until canceled in App Store / Play settings. See attune.app/terms.
+        Subscriptions renew until canceled in App Store / Play settings. See attune.company/terms.
       </Text>
     </View>
   );

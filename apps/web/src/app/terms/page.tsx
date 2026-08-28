@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/AppNav";
+import { SUPPORT_EMAIL } from "@/lib/contact";
 
 export default function TermsPage() {
   return (
@@ -87,6 +88,13 @@ export default function TermsPage() {
           <p>
             We may update these Terms from time to time. Material changes will be posted on this
             page with an updated date. Continued use after changes constitutes acceptance.
+          </p>
+
+          <h2 style={{ color: "var(--ink)" }}>Contact</h2>
+          <p>
+            Questions about these Terms:{" "}
+            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. See our{" "}
+            <Link href="/support">Support page</Link> for all contact options.
           </p>
 
           <p>

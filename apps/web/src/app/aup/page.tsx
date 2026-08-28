@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/AppNav";
+import { SAFETY_EMAIL } from "@/lib/contact";
 
 export default function AupPage() {
   return (
@@ -100,8 +101,10 @@ export default function AupPage() {
 
           <h2 style={{ color: "var(--ink)" }}>Contact</h2>
           <p>
-            Questions about this policy: safety@attune.app. For privacy-related requests, see our{" "}
-            <Link href="/privacy">Privacy Policy</Link>.
+            Questions about this policy:{" "}
+            <a href={`mailto:${SAFETY_EMAIL}`}>{SAFETY_EMAIL}</a>. For privacy-related requests,
+            see our <Link href="/privacy">Privacy Policy</Link>. For general help, see{" "}
+            <Link href="/support">Support</Link>.
           </p>
           <p>
             <Link href="/terms">Terms of Service</Link>

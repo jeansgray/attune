@@ -68,6 +68,9 @@ export default function SettingsPage() {
             <Link className="btn secondary" href="/plus">
               Attune Plus
             </Link>
+            <Link className="btn secondary" href="/support">
+              Support
+            </Link>
             <Link className="btn secondary" href="/privacy">
               Privacy
             </Link>
