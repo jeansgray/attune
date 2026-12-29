@@ -1,0 +1,46 @@
+name: Attune reviewer isolation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/api/**'
+      - 'packages/**'
+      - '.github/workflows/reviewer-isolation.yml'
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: attune_test
+          POSTGRES_PASSWORD: attune_test
+          POSTGRES_DB: review_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U attune_test -d review_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://attune_test:attune_test@localhost:5432/review_ci
+      ATTUNE_REVIEW_EMAIL: ci-review@attune.company
+      ATTUNE_REVIEW_PASSWORD: 'disposable-ci-only-credential-24398'
+      ATTUNE_REVIEW_PROVISION: ISOLATED_ONLY
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @attune/shared build
+      - run: pnpm --filter @attune/matching build
+      - run: pnpm --filter @attune/api exec prisma generate
+      - run: pnpm --filter @attune/api lint
+      - run: pnpm --filter @attune/api exec tsx --test src/common/review-scope.spec.ts
+      - run: pnpm --filter @attune/api exec prisma migrate deploy
+      - run: pnpm --filter @attune/api exec tsx prisma/provision-review.ts
+      - run: pnpm --filter @attune/api exec tsx prisma/review-isolation-ci.ts
