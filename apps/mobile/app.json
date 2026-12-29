@@ -43,6 +43,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "owner": "attune-jeansgray",
+    "extra": {
+      "eas": {
+        "projectId": "25d30a4f-d219-4a3c-892e-350f550b3ce1"
+      }
     }
   }
 }
