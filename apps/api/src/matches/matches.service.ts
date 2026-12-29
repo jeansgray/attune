@@ -16,7 +16,9 @@ export class MatchesService {
       orderBy: { createdAt: "desc" },
     });
 
-    return matches.map((m) => {
+    const blocks = await this.prisma.block.findMany({where:{OR:[{blockerId:userId},{blockedId:userId}]}});
+    const blocked = new Set(blocks.map(b=>b.blockerId===userId?b.blockedId:b.blockerId));
+    return matches.filter(m=>!blocked.has(m.userAId===userId?m.userBId:m.userAId)).map((m) => {
       const other = m.userAId === userId ? m.userB : m.userA;
       return {
         id: m.id,
@@ -52,6 +54,7 @@ export class MatchesService {
     if (match.userAId !== userId && match.userBId !== userId) {
       throw new ForbiddenException();
     }
+    if (await this.prisma.block.findFirst({where:{OR:[{blockerId:match.userAId,blockedId:match.userBId},{blockerId:match.userBId,blockedId:match.userAId}]}})) throw new NotFoundException("Match not found");
     return match;
   }
 }

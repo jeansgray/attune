@@ -17,6 +17,7 @@ export const RegisterSchema = z.object({
   password: z.string().min(8).max(128),
   displayName: z.string().min(1).max(40),
   birthYear: birthYearSchema,
+  termsAccepted: z.literal(true),
 });
 
 export const LoginSchema = z.object({

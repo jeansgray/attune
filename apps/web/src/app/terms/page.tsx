@@ -8,7 +8,7 @@ export default function TermsPage() {
       <SiteNav />
       <main className="container section">
         <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}>Terms of Service</h1>
-        <p className="meta">Last updated: August 28, 2026</p>
+        <p className="meta">Last updated: December 28, 2026</p>
         <div className="panel wide" style={{ lineHeight: 1.6, color: "var(--muted)" }}>
           <p>
             These Terms of Service (&ldquo;Terms&rdquo;) govern your use of Attune. By creating an
@@ -72,8 +72,7 @@ export default function TermsPage() {
 
           <h2 style={{ color: "var(--ink)" }}>Disclaimer</h2>
           <p>
-            Attune is provided as-is. Matching suggestions are compatibility estimates, not
-            guarantees. Neurotype tags are optional self-identification, not medical advice.
+            Attune is provided as-is. AI-informed drafts are optional and must be reviewed and approved by the user. Matching suggestions reflect similarity of approved answers and mutual preferences, not predictions of relationship success or guarantees. Neurotype tags are optional self-identification, not medical advice.
           </p>
 
           <h2 style={{ color: "var(--ink)" }}>Limitation of liability</h2>

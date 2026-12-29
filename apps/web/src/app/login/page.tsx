@@ -43,7 +43,7 @@ export default function LoginPage() {
       <main className="container">
         <form className="auth-panel" onSubmit={onSubmit}>
           <h1>Welcome back</h1>
-          <p className="meta">Sign in to Discover, matches, and your Needs Profile.</p>
+          <p className="meta">Sign in to your introductions, matches, and Compatibility DNA.</p>
           {error ? <p className="error">{error}</p> : null}
           <div className="field">
             <label htmlFor="email">Email</label>
@@ -65,9 +65,7 @@ export default function LoginPage() {
           <p className="meta" style={{ marginTop: "1rem" }}>
             New here? <Link className="link-teal" href="/register">Create an account</Link>
           </p>
-          <p className="meta" style={{ marginTop: "0.75rem", fontSize: "0.85rem" }}>
-            Demo seed: you@attune.demo / password123
-          </p>
+
         </form>
       </main>
     </>

@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import {
   MAX_PROMPTS,
+  type DnaProfileInput,
   type NeedsProfile as NeedsInput,
   type UpdateProfileInput,
 } from "@attune/shared";
@@ -9,6 +10,29 @@ import { PrismaService } from "../prisma/prisma.service";
 @Injectable()
 export class ProfilesService {
   constructor(private prisma: PrismaService) {}
+
+  async getDna(userId: string) {
+    const [dna, profile] = await Promise.all([
+      this.prisma.compatibilityProfile.findUnique({ where: { userId } }),
+      this.prisma.profile.findUnique({ where: { userId }, select: { gender: true, birthYear: true, city: true, onboardingComplete: true } }),
+    ]);
+    return { dna, profile };
+  }
+
+  async saveDna(userId: string, input: DnaProfileInput) {
+    const { answers, preferences, source } = input;
+    const profile = await this.prisma.profile.findUnique({where: {userId}});
+    if (!profile?.onboardingComplete || !profile.gender || !profile.city?.trim() || !profile.photoUrls.some(u=>!u.includes("dicebear.com"))) {
+      throw new BadRequestException("Complete your basic profile, including photo, gender and city, first.");
+    }
+    const data = { answers, preferences, source, consentedAt: new Date() };
+    return this.prisma.compatibilityProfile.upsert({ where: {userId}, create: { userId, ...data }, update: data });
+  }
+
+  async deleteDna(userId: string) {
+    await this.prisma.compatibilityProfile.deleteMany({ where: {userId} });
+    return { deleted: true };
+  }
 
   async updateProfile(userId: string, input: UpdateProfileInput) {
     return this.prisma.profile.update({
@@ -93,7 +117,8 @@ export class ProfilesService {
     return {
       id: user.id,
       profile: user.profile,
-      needs: user.needs,
+      // Private compatibility and needs data are never returned to other users.
+      needs: null,
       prompts: user.prompts,
     };
   }

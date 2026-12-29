@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ForbiddenException,
   Injectable,
   Logger,
@@ -83,8 +84,8 @@ export class BillingService {
       features: {
         unlimitedLikes: isPlus,
         seeWhoLikedYou: isPlus,
-        advancedFilters: isPlus,
-        priorityDiscover: isPlus,
+        advancedFilters: false,
+        priorityDiscover: false,
       },
     };
   }
@@ -117,15 +118,19 @@ export class BillingService {
   async createCheckoutSession(userId: string, email: string, productKey: PlusProductKey) {
     if (!this.stripe) {
       throw new ServiceUnavailableException(
-        "Stripe is not configured. Set STRIPE_SECRET_KEY or use POST /billing/dev-grant for local Plus.",
+        "Paid subscriptions are temporarily unavailable. You can continue using Attune free.",
       );
     }
+
+    if (await this.isPlusActive(userId)) throw new BadRequestException("Your Plus subscription is already active. Manage it in billing.");
+    const merchant = await this.stripe.accounts.retrieve();
+    if (!merchant.charges_enabled || merchant.capabilities?.card_payments !== "active") throw new ServiceUnavailableException("Paid subscriptions are temporarily unavailable. You can continue using Attune free.");
 
     const priceEnv =
       productKey === "yearly" ? "STRIPE_PRICE_YEARLY" : "STRIPE_PRICE_MONTHLY";
     const priceId = this.config.get<string>(priceEnv);
     if (!priceId) {
-      throw new ServiceUnavailableException(`Missing ${priceEnv} in environment`);
+      throw new ServiceUnavailableException("Paid subscriptions are temporarily unavailable.");
     }
 
     const sub = await this.ensureSubscriptionRow(userId);
@@ -168,7 +173,7 @@ export class BillingService {
     if (existingId) {
       try {
         const existing = await this.stripe.customers.retrieve(existingId);
-        if (!("deleted" in existing && existing.deleted)) {
+        if (!("deleted" in existing && existing.deleted) && "metadata" in existing && existing.metadata?.attuneUserId === userId) {
           return existing.id;
         }
       } catch (err) {
@@ -228,7 +233,7 @@ export class BillingService {
     const session = await this.stripe.checkout.sessions.retrieve(sessionId, {
       expand: ["subscription"],
     });
-    if (session.metadata?.attuneUserId && session.metadata.attuneUserId !== userId) {
+    if (session.mode !== "subscription" || session.metadata?.attuneUserId !== userId) {
       throw new ForbiddenException("Checkout session does not belong to this user");
     }
     if (session.status !== "complete" || session.payment_status !== "paid") {
@@ -240,7 +245,7 @@ export class BillingService {
         ? await this.stripe.subscriptions.retrieve(session.subscription)
         : session.subscription;
 
-    if (!subscription) {
+    if (!subscription || subscription.metadata?.attuneUserId !== userId || !["active", "trialing"].includes(subscription.status)) {
       return { confirmed: false, entitlement: await this.getEntitlement(userId) };
     }
 
@@ -304,7 +309,7 @@ export class BillingService {
 
   /** Local/dev only — activates Plus without Stripe. */
   async devGrant(userId: string, days = 30) {
-    if (this.config.get("NODE_ENV") === "production" && !this.config.get("ALLOW_DEV_BILLING")) {
+    if (this.config.get("NODE_ENV") === "production" || this.config.get("ALLOW_DEV_BILLING") !== "true") {
       throw new ForbiddenException("Dev grant disabled in production");
     }
     const end = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
@@ -331,10 +336,11 @@ export class BillingService {
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session;
         const userId = session.metadata?.attuneUserId;
-        if (!userId || !session.subscription) break;
+        if (!userId || !session.subscription || session.mode !== "subscription" || session.payment_status !== "paid") break;
         const subscription = await this.stripe.subscriptions.retrieve(
           String(session.subscription),
         );
+        if (subscription.metadata?.attuneUserId !== userId || !["active", "trialing"].includes(subscription.status)) break;
         await this.grantPlus(userId, {
           provider: "stripe",
           providerCustomerId: String(session.customer ?? ""),
@@ -394,7 +400,9 @@ export class BillingService {
       product_id?: string;
       store?: string;
     };
-  }) {
+  }, authorization?: string) {
+    const expected = this.config.get<string>("REVENUECAT_WEBHOOK_AUTH");
+    if (!expected || authorization !== expected) throw new ForbiddenException("Invalid RevenueCat webhook authorization");
     const event = body.event;
     if (!event?.app_user_id) return { received: true };
 

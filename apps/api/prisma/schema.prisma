@@ -13,6 +13,8 @@ model User {
   passwordHash String
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  termsAcceptedAt DateTime?
+  termsVersion String?
 
   profile      Profile?
   needs        NeedsProfile?
@@ -27,6 +29,7 @@ model User {
   reportsMade  Report[]      @relation("ReportsMade")
   reportsGot   Report[]      @relation("ReportsGot")
   subscription Subscription?
+  dna          CompatibilityProfile?
 }
 
 model Subscription {
@@ -170,4 +173,14 @@ model Report {
   reportedUser   User     @relation("ReportsGot", fields: [reportedUserId], references: [id], onDelete: Cascade)
   reason         String
   createdAt      DateTime @default(now())
+}
+
+model CompatibilityProfile {
+  userId      String   @id
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers     Json
+  preferences Json
+  source      String
+  consentedAt DateTime
+  updatedAt   DateTime @updatedAt
 }

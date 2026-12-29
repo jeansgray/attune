@@ -15,9 +15,9 @@ const display = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Attune — Friends & dating for neurodivergent connection",
+  title: "Attune — AI-informed dating and meaningful introductions",
   description:
-    "Find friends or romance matched on social wants, sensory needs, and communication — not neurotypical scripts.",
+    "Find meaningful connections through user-approved compatibility insights and mutual preferences.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
