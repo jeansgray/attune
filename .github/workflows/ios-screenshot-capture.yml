@@ -49,7 +49,16 @@ jobs:
           xcrun simctl bootstatus "$SIM_ID" -b
           cd apps/mobile/ios
           WORKSPACE=$(find . -maxdepth 1 -name '*.xcworkspace' -print -quit)
-          xcodebuild -workspace "$WORKSPACE" -scheme Attune -configuration Release -sdk iphonesimulator -destination "id=$SIM_ID" -derivedDataPath "$RUNNER_TEMP/attune-ios" CODE_SIGNING_ALLOWED=NO build
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/attune-build-diagnostics"
+          xcodebuild -quiet -workspace "$WORKSPACE" -scheme Attune -configuration Release -sdk iphonesimulator -destination "id=$SIM_ID" -derivedDataPath "$RUNNER_TEMP/attune-ios" CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build 2>&1 | tee "$RUNNER_TEMP/attune-build-diagnostics/xcodebuild.log"
+      - name: Preserve build diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: attune-ios-build-diagnostics
+          path: ${{ runner.temp }}/attune-build-diagnostics/
+          retention-days: 2
       - name: Capture actual native app UI
         run: |
           APP=$(find "$RUNNER_TEMP/attune-ios/Build/Products/Release-iphonesimulator" -maxdepth 1 -name 'Attune.app' -print -quit)
