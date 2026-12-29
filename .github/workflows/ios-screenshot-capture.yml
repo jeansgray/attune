@@ -10,6 +10,8 @@ jobs:
   screenshot:
     runs-on: macos-15
     timeout-minutes: 35
+    env:
+      EXPO_PUBLIC_API_URL: https://api-production-c450d.up.railway.app
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode 26
@@ -23,9 +25,13 @@ jobs:
           cache: pnpm
       - name: Prepare native project
         run: |
-          pnpm install --frozen-lockfile --filter @attune/mobile...
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/attune-build-diagnostics"
+          pnpm install --frozen-lockfile --shamefully-hoist --filter @attune/mobile...
           pnpm --filter @attune/shared build
           cd apps/mobile
+          pnpm exec node -e "console.log(require.resolve('babel-preset-expo'))"
+          pnpm exec expo export --platform ios --output-dir "$RUNNER_TEMP/attune-bundle-preflight" 2>&1 | tee "$RUNNER_TEMP/attune-build-diagnostics/bundle-preflight.log"
           pnpm exec expo prebuild --platform ios --no-install
           cd ios
           pod install
