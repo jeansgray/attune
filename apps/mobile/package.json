@@ -10,7 +10,8 @@
     "build": "echo \"Use eas build for store binaries\"",
     "lint": "tsc --noEmit",
     "export": "expo export --platform all",
-    "preflight": "node scripts/release-preflight.cjs"
+    "preflight": "node scripts/release-preflight.cjs",
+    "eas-build-post-install": "pnpm --filter @attune/shared build"
   },
   "dependencies": {
     "@attune/shared": "workspace:*",
