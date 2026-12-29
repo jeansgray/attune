@@ -69,7 +69,7 @@ jobs:
         run: |
           APP=$(find "$RUNNER_TEMP/attune-ios/Build/Products/Release-iphonesimulator" -maxdepth 1 -name 'Attune.app' -print -quit)
           test -d "$APP"
-          xcrun simctl status_bar "$SIM_ID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
+          xcrun simctl status_bar "$SIM_ID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100 || echo 'Optional status-bar override unavailable; continuing'
           xcrun simctl install "$SIM_ID" "$APP"
           xcrun simctl launch "$SIM_ID" app.attune.dating
           sleep 15
@@ -83,6 +83,7 @@ jobs:
           assert (w,h) in [(1179,2556),(1206,2622)], (w,h)
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: attune-ios-native-screenshots
           path: screenshots/
