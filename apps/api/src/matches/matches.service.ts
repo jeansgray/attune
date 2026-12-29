@@ -1,3 +1,4 @@
+import { activeReviewScope, reviewUserFilter } from "../common/review-scope";
 import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 
@@ -6,8 +7,9 @@ export class MatchesService {
   constructor(private prisma: PrismaService) {}
 
   async list(userId: string) {
+    const scope = await activeReviewScope(this.prisma,userId);
     const matches = await this.prisma.match.findMany({
-      where: { OR: [{ userAId: userId }, { userBId: userId }] },
+      where: { OR: [{ userAId: userId }, { userBId: userId }], userA:{is:reviewUserFilter(scope)}, userB:{is:reviewUserFilter(scope)} },
       include: {
         userA: { include: { profile: true } },
         userB: { include: { profile: true } },
@@ -49,7 +51,8 @@ export class MatchesService {
   }
 
   private async ensureMember(userId: string, matchId: string) {
-    const match = await this.prisma.match.findUnique({ where: { id: matchId } });
+    const scope = await activeReviewScope(this.prisma,userId);
+    const match = await this.prisma.match.findFirst({ where: { id: matchId, OR:[{userAId:userId},{userBId:userId}], userA:{is:reviewUserFilter(scope)}, userB:{is:reviewUserFilter(scope)} } });
     if (!match) throw new NotFoundException("Match not found");
     if (match.userAId !== userId && match.userBId !== userId) {
       throw new ForbiddenException();

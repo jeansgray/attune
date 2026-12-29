@@ -15,6 +15,10 @@ model User {
   updatedAt    DateTime @updatedAt
   termsAcceptedAt DateTime?
   termsVersion String?
+  reviewCohort String?
+  reviewExpiresAt DateTime?
+
+  @@index([reviewCohort])
 
   profile      Profile?
   needs        NeedsProfile?

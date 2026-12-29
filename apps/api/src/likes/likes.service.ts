@@ -1,3 +1,4 @@
+import { activeReviewScope, reviewUserFilter, assertSameReviewScope } from "../common/review-scope";
 import {
   ConflictException,
   Injectable,
@@ -23,6 +24,7 @@ export class LikesService {
       throw new ConflictException("Cannot like yourself");
     }
 
+    await assertSameReviewScope(this.prisma, fromUserId, input.toUserId);
     await this.billing.assertCanLike(fromUserId);
 
     const [sender, target, block] = await Promise.all([
@@ -78,12 +80,13 @@ export class LikesService {
   }
 
   private async eligibleIncoming(userId: string) {
+    const scope = await activeReviewScope(this.prisma,userId);
     const viewer = await this.prisma.user.findUnique({where:{id:userId},include:{profile:true,dna:true}});
     if (!viewer?.profile?.onboardingComplete || !viewer.dna) return [];
     const [blocks, sent, received] = await Promise.all([
       this.prisma.block.findMany({where:{OR:[{blockerId:userId},{blockedId:userId}]}}),
       this.prisma.like.findMany({where:{fromUserId:userId},select:{toUserId:true}}),
-      this.prisma.like.findMany({where:{toUserId:userId},include:{
+      this.prisma.like.findMany({where:{toUserId:userId,fromUser:{is:reviewUserFilter(scope)}},include:{
         fromUser:{select:{id:true,profile:true,dna:true}},prompt:true
       },orderBy:{createdAt:"desc"}}),
     ]);

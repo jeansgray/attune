@@ -1,3 +1,4 @@
+import { activeReviewScope, assertSameReviewScope } from "../common/review-scope";
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import {
   MAX_PROMPTS,
@@ -35,6 +36,7 @@ export class ProfilesService {
   }
 
   async updateProfile(userId: string, input: UpdateProfileInput) {
+    if (await activeReviewScope(this.prisma,userId) !== null && input.photoUrls?.some(url=>url!=="https://attune.company/review-fixture.svg")) throw new BadRequestException("Only designated test media is permitted in review mode");
     return this.prisma.profile.update({
       where: { userId },
       data: input,
@@ -60,6 +62,7 @@ export class ProfilesService {
     },
     promptId?: string,
   ) {
+    if (await activeReviewScope(this.prisma,userId) !== null && input.mediaUrl) throw new BadRequestException("Only text prompts are permitted in review mode");
     const data = {
       promptText: input.promptText,
       answer: input.answer ?? "",
@@ -94,6 +97,7 @@ export class ProfilesService {
   }
 
   async getPublicProfile(viewerId: string, userId: string) {
+    await assertSameReviewScope(this.prisma, viewerId, userId);
     const blocked = await this.prisma.block.findFirst({
       where: {
         OR: [
