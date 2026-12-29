@@ -25,6 +25,18 @@
       },
       "environment": "production",
       "node": "22.22.0"
+    },
+    "screenshot-simulator": {
+      "distribution": "internal",
+      "ios": {
+        "simulator": true,
+        "image": "sdk-55"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api-production-c450d.up.railway.app"
+      },
+      "environment": "production",
+      "node": "22.22.0"
     }
   },
   "submit": {
