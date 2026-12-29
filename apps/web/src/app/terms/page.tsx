@@ -8,7 +8,7 @@ export default function TermsPage() {
       <SiteNav />
       <main className="container section">
         <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}>Terms of Service</h1>
-        <p className="meta">Last updated: December 28, 2026</p>
+        <p className="meta">Last updated: December 29, 2026</p>
         <div className="panel wide" style={{ lineHeight: 1.6, color: "var(--muted)" }}>
           <p>
             These Terms of Service (&ldquo;Terms&rdquo;) govern your use of Attune. By creating an
@@ -22,6 +22,19 @@ export default function TermsPage() {
             You must be at least 18 years old and able to form a binding contract. Attune is for
             genuine friendship and romantic connection among adults. You are responsible for the
             accuracy of information you provide and for keeping your account credentials secure.
+          </p>
+
+          <h2 style={{ color: "var(--ink)" }}>Your content and permissions</h2>
+          <p>
+            You retain ownership of the photos, profile text, prompts, and other content you
+            submit. By submitting content, you confirm that you own it or have all necessary
+            rights and permissions to submit it and allow Attune to display it to the intended
+            audience. You grant Attune a limited, non-exclusive, royalty-free license to host,
+            store, reproduce, and display that content solely as necessary to operate and
+            secure the service, provide the features you choose, and comply with applicable
+            law. Private messages and private profile information are not licensed for public
+            display or unrelated marketing. The license ends when the content is deleted,
+            subject to limited retention described in our Privacy Policy and legal obligations.
           </p>
 
           <h2 style={{ color: "var(--ink)" }}>Prohibited conduct</h2>
