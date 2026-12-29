@@ -1,3 +1,4 @@
+import { assertNotReviewAccount } from "../common/review-scope";
 import {
   BadRequestException,
   ForbiddenException,
@@ -116,6 +117,7 @@ export class BillingService {
   }
 
   async createCheckoutSession(userId: string, email: string, productKey: PlusProductKey) {
+    await assertNotReviewAccount(this.prisma,userId);
     if (!this.stripe) {
       throw new ServiceUnavailableException(
         "Paid subscriptions are temporarily unavailable. You can continue using Attune free.",
@@ -195,6 +197,7 @@ export class BillingService {
   }
 
   async createPortalSession(userId: string) {
+    await assertNotReviewAccount(this.prisma,userId);
     if (!this.stripe) {
       throw new ServiceUnavailableException("Stripe is not configured");
     }
@@ -227,6 +230,7 @@ export class BillingService {
    * Only grants Plus when Stripe reports the session paid/complete for this user.
    */
   async confirmCheckoutSession(userId: string, sessionId: string) {
+    await assertNotReviewAccount(this.prisma,userId);
     if (!this.stripe) {
       throw new ServiceUnavailableException("Stripe is not configured");
     }
@@ -309,6 +313,7 @@ export class BillingService {
 
   /** Local/dev only — activates Plus without Stripe. */
   async devGrant(userId: string, days = 30) {
+    await assertNotReviewAccount(this.prisma,userId);
     if (this.config.get("NODE_ENV") === "production" || this.config.get("ALLOW_DEV_BILLING") !== "true") {
       throw new ForbiddenException("Dev grant disabled in production");
     }

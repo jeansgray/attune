@@ -1,3 +1,4 @@
+import { activeReviewScope, assertNotReviewAccount } from "../common/review-scope";
 import {
   ConflictException,
   Injectable,
@@ -52,6 +53,7 @@ export class AuthService {
 
     const ok = await bcrypt.compare(input.password, user.passwordHash);
     if (!ok) throw new UnauthorizedException("Invalid credentials");
+    await activeReviewScope(this.prisma, user.id);
 
     return this.tokenResponse(user.id, user.email, user.profile);
   }
@@ -62,8 +64,8 @@ export class AuthService {
       include: { profile: true, needs: true, prompts: { orderBy: { sortOrder: "asc" } } },
     });
     if (!user) throw new UnauthorizedException();
-    const { passwordHash: _, ...safe } = user;
-    return safe;
+    const { passwordHash: _, reviewCohort, reviewExpiresAt, ...safe } = user;
+    return { ...safe, reviewMode: Boolean(reviewCohort) };
   }
 
   /**
@@ -71,6 +73,7 @@ export class AuthService {
    * Best-effort cleanup of Vercel Blob media owned by this user.
    */
   async deleteAccount(userId: string, password: string) {
+    await assertNotReviewAccount(this.prisma, userId);
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       include: { profile: true, prompts: true },

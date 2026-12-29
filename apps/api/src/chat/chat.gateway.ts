@@ -8,6 +8,8 @@ import {
 } from "@nestjs/websockets";
 import { JwtService } from "@nestjs/jwt";
 import { Server, Socket } from "socket.io";
+import { activeReviewScope } from "../common/review-scope";
+import { PrismaService } from "../prisma/prisma.service";
 import { MatchesService } from "../matches/matches.service";
 
 @WebSocketGateway({
@@ -21,6 +23,7 @@ export class ChatGateway implements OnGatewayConnection {
   constructor(
     private jwt: JwtService,
     private matches: MatchesService,
+    private prisma: PrismaService,
   ) {}
 
   async handleConnection(client: Socket) {
@@ -33,6 +36,7 @@ export class ChatGateway implements OnGatewayConnection {
         return;
       }
       const payload = this.jwt.verify<{ sub: string }>(token);
+      await activeReviewScope(this.prisma,payload.sub);
       client.data.userId = payload.sub;
     } catch {
       client.disconnect();

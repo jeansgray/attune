@@ -1,3 +1,4 @@
+import { assertNotReviewAccount } from "../common/review-scope";
 import {
   BadRequestException,
   Injectable,
@@ -65,6 +66,7 @@ export class PhotosService {
   }
 
   private async uploadBlob(userId: string, kind: MediaKind, file?: Express.Multer.File) {
+    await assertNotReviewAccount(this.prisma, userId);
     if (!file?.buffer?.length) {
       throw new BadRequestException("File is required");
     }

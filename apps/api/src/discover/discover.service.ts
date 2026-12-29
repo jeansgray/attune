@@ -1,3 +1,4 @@
+import { activeReviewScope, reviewUserFilter } from "../common/review-scope";
 import { BadRequestException, Injectable } from "@nestjs/common";
 import { compareDna } from "@attune/matching";
 import type { RelationshipIntent } from "@attune/shared";
@@ -9,13 +10,14 @@ export class DiscoverService {
   constructor(private prisma: PrismaService, private billing: BillingService) {}
 
   async feed(viewerId: string, _intentFilter?: RelationshipIntent[]) {
+    const scope = await activeReviewScope(this.prisma, viewerId);
     const viewer = await this.prisma.user.findUnique({ where: {id: viewerId}, include: {profile: true, dna: true} });
     if (!viewer?.profile?.onboardingComplete || !viewer.dna) throw new BadRequestException("Complete and approve your Compatibility DNA first");
     const [entitlement, blocks, liked, others] = await Promise.all([
       this.billing.getEntitlement(viewerId),
       this.prisma.block.findMany({where:{OR:[{blockerId:viewerId},{blockedId:viewerId}]}}),
       this.prisma.like.findMany({where:{fromUserId:viewerId},select:{toUserId:true}}),
-      this.prisma.user.findMany({where:{id:{not:viewerId},profile:{is:{onboardingComplete:true}},dna:{isNot:null}},
+      this.prisma.user.findMany({where:{...reviewUserFilter(scope),id:{not:viewerId},profile:{is:{onboardingComplete:true}},dna:{isNot:null}},
         select:{id:true,profile:true,dna:true,prompts:{orderBy:{sortOrder:"asc"},take:5}}})
     ]);
     const excluded = new Set([...blocks.map(b=>b.blockerId===viewerId?b.blockedId:b.blockerId), ...liked.map(l=>l.toUserId)]);
