@@ -2,11 +2,10 @@
   "expo": {
     "name": "Attune",
     "slug": "attune",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "orientation": "portrait",
     "scheme": "attune",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": true,
     "icon": "./assets/icon.png",
     "splash": {
       "image": "./assets/splash.png",
@@ -14,24 +13,36 @@
       "backgroundColor": "#0f1714"
     },
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "app.attune.dating"
+      "supportsTablet": false,
+      "bundleIdentifier": "app.attune.dating",
+      "buildNumber": "1"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0f1714"
       },
-      "package": "app.attune.dating"
+      "package": "app.attune.dating",
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA"
+      ]
     },
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Attune uses a photo you choose to create your dating profile.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
     "experiments": {
       "typedRoutes": true
-    },
-    "extra": {
-      "eas": {
-        "projectId": "replace-after-eas-init"
-      }
     }
   }
 }

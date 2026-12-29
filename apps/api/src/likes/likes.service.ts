@@ -77,34 +77,36 @@ export class LikesService {
     return { like, matched: Boolean(match), match, entitlement };
   }
 
-  async incoming(userId: string) {
-    await this.billing.assertCanSeeWhoLikedYou(userId);
-    return this.prisma.like.findMany({
-      where: { toUserId: userId },
-      include: {
-        fromUser: { select: { id: true, profile: true } },
-        prompt: true,
-      },
-      orderBy: { createdAt: "desc" },
+  private async eligibleIncoming(userId: string) {
+    const viewer = await this.prisma.user.findUnique({where:{id:userId},include:{profile:true,dna:true}});
+    if (!viewer?.profile?.onboardingComplete || !viewer.dna) return [];
+    const [blocks, sent, received] = await Promise.all([
+      this.prisma.block.findMany({where:{OR:[{blockerId:userId},{blockedId:userId}]}}),
+      this.prisma.like.findMany({where:{fromUserId:userId},select:{toUserId:true}}),
+      this.prisma.like.findMany({where:{toUserId:userId},include:{
+        fromUser:{select:{id:true,profile:true,dna:true}},prompt:true
+      },orderBy:{createdAt:"desc"}}),
+    ]);
+    const excluded = new Set([...blocks.map(b=>b.blockerId===userId?b.blockedId:b.blockerId),...sent.map(l=>l.toUserId)]);
+    return received.flatMap(({fromUser,...like})=>{
+      if (excluded.has(fromUser.id)||!fromUser.profile?.onboardingComplete||!fromUser.dna) return [];
+      const score=compareDna({gender:viewer.profile!.gender,birthYear:viewer.profile!.birthYear,dna:viewer.dna!},{gender:fromUser.profile.gender,birthYear:fromUser.profile.birthYear,dna:fromUser.dna});
+      if (!score || score.total<50) return [];
+      const {displayName,bio,city,photoUrls,birthYear}=fromUser.profile;
+      return [{...like,fromUser:{id:fromUser.id,profile:{displayName,bio,city,photoUrls,birthYear}}}];
     });
   }
 
-  /** Blurred preview for free users — count only. */
+  async incoming(userId: string) {
+    await this.billing.assertCanSeeWhoLikedYou(userId);
+    return this.eligibleIncoming(userId);
+  }
+
+  /** Only eligible, unblocked, unmatched introductions count in the preview. */
   async incomingPreview(userId: string) {
     const entitlement = await this.billing.getEntitlement(userId);
-    const count = await this.prisma.like.count({ where: { toUserId: userId } });
-    if (entitlement.isPlus) {
-      return {
-        locked: false,
-        count,
-        likes: await this.incoming(userId),
-      };
-    }
-    return {
-      locked: true,
-      count,
-      likes: [],
-      message: "Upgrade to Attune Plus to see who liked you.",
-    };
+    const likes = await this.eligibleIncoming(userId);
+    if (entitlement.isPlus) return { locked:false,count:likes.length,likes };
+    return { locked:true,count:likes.length,likes:[],message:"Upgrade to Attune Plus to see who requested an introduction." };
   }
 }

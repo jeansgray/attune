@@ -399,46 +399,35 @@ export class BillingService {
       expiration_at_ms?: number;
       product_id?: string;
       store?: string;
+      environment?: string;
+      entitlement_ids?: string[];
     };
   }, authorization?: string) {
     const expected = this.config.get<string>("REVENUECAT_WEBHOOK_AUTH");
     if (!expected || authorization !== expected) throw new ForbiddenException("Invalid RevenueCat webhook authorization");
     const event = body.event;
-    if (!event?.app_user_id) return { received: true };
-
+    if (!event?.app_user_id || !event.entitlement_ids?.includes("attune_plus")) return { received: true };
     const userId = event.app_user_id;
-    const activeTypes = new Set([
-      "INITIAL_PURCHASE",
-      "RENEWAL",
-      "UNCANCELLATION",
-      "PRODUCT_CHANGE",
-      "NON_RENEWING_PURCHASE",
-    ]);
-    const inactiveTypes = new Set(["EXPIRATION", "CANCELLATION"]);
-
-    if (activeTypes.has(event.type ?? "")) {
+    const provider = event.store === "APP_STORE" ? "apple" : event.store === "PLAY_STORE" ? "google" : null;
+    const product = event.product_id?.split(":")[0];
+    const validProduct = product === PLUS_PRODUCTS.monthly.id || product === PLUS_PRODUCTS.yearly.id;
+    if (!provider || !validProduct || event.environment !== "PRODUCTION") return { received: true };
+    if (!await this.prisma.user.findUnique({where:{id:userId},select:{id:true}})) return { received:true };
+    const expiry = typeof event.expiration_at_ms === "number" ? new Date(event.expiration_at_ms) : null;
+    if (!expiry || !Number.isFinite(expiry.getTime())) return { received:true };
+    const current = await this.ensureSubscriptionRow(userId);
+    // Ignore stale events and avoid revoking another provider's active subscription.
+    if (current.provider !== provider && await this.isPlusActive(userId)) return { received:true };
+    if (current.provider === provider && current.currentPeriodEnd && current.currentPeriodEnd > expiry) return { received:true };
+    const activeTypes = new Set(["INITIAL_PURCHASE","RENEWAL","UNCANCELLATION","PRODUCT_CHANGE","CANCELLATION"]);
+    if (activeTypes.has(event.type ?? "") && expiry.getTime() > Date.now()) {
       await this.grantPlus(userId, {
-        provider: (event.store ?? "apple").toLowerCase(),
-        productId: event.product_id,
-        currentPeriodEnd: event.expiration_at_ms
-          ? new Date(event.expiration_at_ms)
-          : null,
-        status: "active",
+        provider, productId:product, currentPeriodEnd:expiry,
+        status:"active", cancelAtPeriodEnd:event.type==="CANCELLATION",
       });
-    } else if (inactiveTypes.has(event.type ?? "")) {
-      if (event.type === "CANCELLATION" && event.expiration_at_ms) {
-        await this.grantPlus(userId, {
-          provider: (event.store ?? "apple").toLowerCase(),
-          productId: event.product_id,
-          currentPeriodEnd: new Date(event.expiration_at_ms),
-          status: "active",
-          cancelAtPeriodEnd: true,
-        });
-      } else {
-        await this.revokePlus(userId, "canceled");
-      }
+    } else if ((event.type==="EXPIRATION" || event.type==="CANCELLATION") && current.provider===provider && expiry.getTime() <= Date.now()) {
+      await this.revokePlus(userId,"expired");
     }
-
-    return { received: true };
+    return { received:true };
   }
 }

@@ -1,55 +1,6 @@
-import { Link } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
-import { colors } from "@/lib/theme";
-
-export default function Home() {
-  return (
-    <View style={styles.wrap}>
-      <Text style={styles.brand}>Attune</Text>
-      <Text style={styles.lede}>
-        Friends and dating matched on social wants, sensory needs, and
-        communication — for neurodivergent connection.
-      </Text>
-      <Link href="/login" style={styles.btn}>
-        <Text style={styles.btnText}>Log in / Demo</Text>
-      </Link>
-      <Link href="/discover" style={styles.link}>
-        <Text style={styles.linkText}>Go to Discover</Text>
-      </Link>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  wrap: {
-    flex: 1,
-    padding: 24,
-    justifyContent: "flex-end",
-    paddingBottom: 48,
-    backgroundColor: colors.bg,
-  },
-  brand: {
-    color: colors.ink,
-    fontSize: 56,
-    fontWeight: "700",
-    marginBottom: 12,
-  },
-  lede: {
-    color: colors.muted,
-    fontSize: 17,
-    lineHeight: 24,
-    marginBottom: 28,
-    maxWidth: 320,
-  },
-  btn: {
-    backgroundColor: colors.sage,
-    paddingVertical: 14,
-    paddingHorizontal: 20,
-    borderRadius: 999,
-    alignSelf: "flex-start",
-    marginBottom: 14,
-  },
-  btnText: { color: "#0d1512", fontWeight: "700", fontSize: 16 },
-  link: { paddingVertical: 8 },
-  linkText: { color: colors.muted, fontSize: 15 },
-});
+import { useRouter } from "expo-router";
+import { useEffect,useState } from "react";
+import { Text,View } from "react-native";
+import { Button,Screen,ui } from "@/components/ui";
+import { getToken,homeRoute,setToken } from "@/lib/api";
+export default function Home(){const router=useRouter();const [error,setError]=useState("");useEffect(()=>{if(getToken())homeRoute().then(r=>router.replace(r)).catch(async e=>{if(e.status===401)await setToken(null);else setError("Could not connect. Try logging in again.")})},[router]);return <Screen><View style={{marginTop:50,gap:15}}><Text style={[ui.title,{fontSize:60}]}>Attune</Text><Text style={[ui.heading,{fontSize:25}]}>Meet someone who gets you.</Text><Text style={ui.text}>Discover meaningful connections through the way you think, communicate and approach relationships.</Text><View style={ui.card}><Text style={ui.heading}>Compatibility DNA</Text><Text style={ui.muted}>Build your private profile with a guided questionnaire or a ChatGPT-generated draft you review and approve. No private conversation uploads.</Text></View>{error?<Text style={ui.error}>{error}</Text>:null}<Button title="Create account" onPress={()=>router.push("/register")}/><Button title="Log in" secondary onPress={()=>router.push("/login")}/><Text style={ui.muted}>For adults 18 and older.</Text></View></Screen>}
