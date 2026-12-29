@@ -1,0 +1,11 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { EMPTY_DNA, DnaAnswersSchema, DnaProfileSchema } from "@attune/shared";
+import { compareDna, mutuallyEligible, scoreDna } from "./compatibility";
+const a = { curiosity:4,directness:4,planning:4,independence:4,conflict:4,socialEnergy:4,ambition:4,adventure:4 };
+const b = { curiosity:0,directness:0,planning:0,independence:0,conflict:0,socialEnergy:0,ambition:0,adventure:0 };
+const p = (gender: string, genderWanted: string, goal = "long_term") => ({gender,birthYear:1990,dna:{answers:a,preferences:{goal,genders:[genderWanted],minAge:25,maxAge:50}}});
+test("matching score is symmetric and bounded",()=>{assert.equal(scoreDna(a,a)?.total,100);assert.equal(scoreDna(a,b)?.total,0);assert.deepEqual(scoreDna(a,b),scoreDna(b,a));});
+test("unknown values aren't assumed to match",()=>{assert.equal(scoreDna(EMPTY_DNA,a),null); assert.equal(scoreDna({...a,adventure:null},a)?.coverage,94);});
+test("both people's age, gender and intent preferences must agree",()=>{assert.equal(mutuallyEligible(p("man","woman"),p("woman","man"),2026),true);assert.equal(mutuallyEligible(p("man","woman"),p("woman","woman"),2026),false);assert.equal(mutuallyEligible(p("man","woman"),p("woman","man","friendship"),2026),false);assert.equal(compareDna(p("man","woman"),p("woman","man"))?.total,100);});
+test("strict import schema rejects transcripts, arbitrary keys and missing consent",()=>{assert.equal(DnaAnswersSchema.safeParse({...a,chat:"private"}).success,false);assert.equal(DnaAnswersSchema.safeParse({...a,curiosity:5}).success,false);assert.equal(DnaProfileSchema.safeParse({answers:a,preferences:p("man","woman").dna.preferences,source:"chatgpt",consent:false}).success,false);});

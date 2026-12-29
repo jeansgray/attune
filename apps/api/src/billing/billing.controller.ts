@@ -34,7 +34,6 @@ export class BillingController {
         "Unlimited likes",
         "See who liked you",
         "Advanced needs filters",
-        "Priority placement in discover",
       ],
     };
   }
@@ -98,7 +97,7 @@ export class BillingController {
   }
 
   @Post("revenuecat")
-  revenueCat(@Body() body: unknown) {
-    return this.billing.handleRevenueCatWebhook(body as never);
+  revenueCat(@Body() body: unknown, @Headers("authorization") authorization?: string) {
+    return this.billing.handleRevenueCatWebhook(body as never, authorization);
   }
 }

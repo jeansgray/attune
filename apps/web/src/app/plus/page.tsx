@@ -34,7 +34,7 @@ export default function PlusPage() {
     const params = new URLSearchParams(window.location.search);
     const ok = params.get("success") === "1";
     const sessionId = params.get("session_id");
-    setSuccess(ok);
+    setSuccess(false);
     (async () => {
       try {
         if (ok && sessionId) {
@@ -46,6 +46,8 @@ export default function PlusPage() {
             },
           );
           setEntitlement(res.entitlement);
+          setSuccess(res.confirmed && res.entitlement.isPlus);
+          if (!res.confirmed) setError("Your payment is not confirmed yet. Return here after Stripe completes it.");
           return;
         }
         await refresh();
@@ -91,8 +93,7 @@ export default function PlusPage() {
           <div className="plus-hero">
             <h1>Attune Plus</h1>
             <p className="meta">
-              Freemium friends & dating that respects your battery — upgrade when
-              you want more reach, not a different personality.
+              More ways to connect, without changing your compatibility ranking.
             </p>
           </div>
           {success ? <p className="score">Welcome to Plus — your subscription is active.</p> : null}

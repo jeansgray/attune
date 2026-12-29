@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
+  type ReactElement,
 } from "react";
 
 type Props = {
@@ -14,8 +15,8 @@ type Props = {
   onLike: () => Promise<void> | void;
   onPass: () => void;
   /** Pre-rendered card nodes (avoids duplicate @types/react ReactNode conflicts). */
-  topCard: JSX.Element | null;
-  nextCard?: JSX.Element | null;
+  topCard: ReactElement | null;
+  nextCard?: ReactElement | null;
 };
 
 const THRESHOLD = 110;

@@ -4,6 +4,7 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import type { LikeSchema } from "@attune/shared";
+import { compareDna } from "@attune/matching";
 import type { z } from "zod";
 import { BillingService } from "../billing/billing.service";
 import { PrismaService } from "../prisma/prisma.service";
@@ -24,8 +25,15 @@ export class LikesService {
 
     await this.billing.assertCanLike(fromUserId);
 
-    const target = await this.prisma.user.findUnique({ where: { id: input.toUserId } });
-    if (!target) throw new NotFoundException("User not found");
+    const [sender, target, block] = await Promise.all([
+      this.prisma.user.findUnique({ where: { id: fromUserId }, include: { profile: true, dna: true } }),
+      this.prisma.user.findUnique({ where: { id: input.toUserId }, include: { profile: true, dna: true } }),
+      this.prisma.block.findFirst({where: {OR: [{blockerId: fromUserId, blockedId: input.toUserId}, {blockerId: input.toUserId, blockedId: fromUserId}]}}),
+    ]);
+    if (block || !sender?.profile?.onboardingComplete || !target?.profile?.onboardingComplete || !sender.dna || !target.dna) throw new NotFoundException("Introduction unavailable");
+    const score = compareDna({gender:sender.profile.gender,birthYear:sender.profile.birthYear,dna:sender.dna},{gender:target.profile.gender,birthYear:target.profile.birthYear,dna:target.dna});
+    if (!score || score.total < 50) throw new NotFoundException("Introduction unavailable");
+    if (input.promptId && !(await this.prisma.prompt.findFirst({ where: {id: input.promptId, userId: target.id} }))) throw new NotFoundException("Prompt unavailable");
 
     const existing = await this.prisma.like.findUnique({
       where: {
@@ -74,7 +82,7 @@ export class LikesService {
     return this.prisma.like.findMany({
       where: { toUserId: userId },
       include: {
-        fromUser: { include: { profile: true } },
+        fromUser: { select: { id: true, profile: true } },
         prompt: true,
       },
       orderBy: { createdAt: "desc" },

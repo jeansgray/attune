@@ -3,8 +3,6 @@ export const FREE_DAILY_LIKES = 5;
 export const PLUS_FEATURES = [
   "Unlimited likes",
   "See who liked you",
-  "Advanced needs filters",
-  "Priority placement in discover",
 ] as const;
 
 export const Plans = ["free", "plus"] as const;

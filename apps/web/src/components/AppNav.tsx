@@ -19,7 +19,7 @@ export function SiteNav({ authed = false }: { authed?: boolean }) {
             {authed ? (
               <>
                 <Link className={pathname?.startsWith("/discover") ? "active" : ""} href="/discover">
-                  Discover
+                  Introductions
                 </Link>
                 <Link className={pathname?.startsWith("/likes") ? "active" : ""} href="/likes">
                   Likes
@@ -31,10 +31,10 @@ export function SiteNav({ authed = false }: { authed?: boolean }) {
                   Plus
                 </Link>
                 <Link
-                  className={pathname?.startsWith("/onboarding") ? "active" : ""}
-                  href="/onboarding"
+                  className={pathname?.startsWith("/compatibility") ? "active" : ""}
+                  href="/compatibility"
                 >
-                  Needs
+                  Your DNA
                 </Link>
                 <Link
                   className={pathname?.startsWith("/settings") ? "active" : ""}

@@ -28,6 +28,7 @@ export default function RegisterPage() {
           password: form.get("password"),
           displayName: form.get("displayName"),
           birthYear,
+          termsAccepted: form.get("adultConsent") === "on",
         }),
       });
       setToken(res.accessToken);
@@ -46,8 +47,7 @@ export default function RegisterPage() {
         <form className="auth-panel" onSubmit={onSubmit}>
           <h1>Join Attune</h1>
           <p className="meta">
-            Friends, romance, or both — build a Needs Profile and match on what
-            matters. You must be {MIN_AGE}+.
+            Build your Compatibility DNA and meet people whose values and communication fit yours. You must be {MIN_AGE}+.
           </p>
           {error ? <p className="error">{error}</p> : null}
           <div className="field">
@@ -87,8 +87,9 @@ export default function RegisterPage() {
               Attune is for adults {MIN_AGE} and over (born {maxYear} or earlier).
             </p>
           </div>
+          <label className="dna-consent"><input type="checkbox" name="adultConsent" required/><span>I confirm I am 18 or older and agree to the <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.</span></label>
           <button className="btn" type="submit" disabled={loading} style={{ width: "100%" }}>
-            {loading ? "Creating…" : "Continue to Needs Profile"}
+            {loading ? "Creating…" : "Create account"}
           </button>
           <p className="meta" style={{ marginTop: "1rem" }}>
             Already have an account? <Link className="link-teal" href="/login">Log in</Link>

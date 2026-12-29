@@ -1230,3 +1230,17 @@ textarea:focus {
     margin-right: 1rem;
   }
 }
+
+/* Compatibility onboarding and curated introductions */
+.dna-mode,.dna-ratings,.dna-age{display:flex;gap:.65rem;flex-wrap:wrap;margin:.75rem 0}
+.dna-age>.field{flex:1;min-width:120px}
+.dna-import,.dna-question,.dna-explain{border:1px solid var(--line, #c8ded7);border-radius:16px;padding:1rem;margin:1rem 0;background:rgba(255,255,255,.38)}
+.dna-question legend{font-weight:600;padding:0 .4rem}
+.dna-anchors{display:flex;justify-content:space-between;gap:1rem;font-size:.82rem;color:var(--muted)}
+.dna-ratings .chip{min-width:42px;min-height:42px}
+.dna-consent{display:flex;align-items:flex-start;gap:.75rem;line-height:1.5;margin:1.25rem 0;font-size:.92rem}
+.dna-consent input{margin-top:.28rem;width:auto}
+.dna-intros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:1.3rem;align-items:start}
+.dna-intros .profile-card{display:block;overflow:hidden}
+.dna-dimension{display:grid;grid-template-columns:minmax(100px,1.4fr) minmax(50px,1fr) 42px;gap:.5rem;align-items:center;margin:.55rem 0;font-size:.8rem}
+.dna-dimension progress{width:100%;accent-color:#168277;height:.5rem}

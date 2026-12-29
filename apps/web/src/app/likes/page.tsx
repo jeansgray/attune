@@ -51,7 +51,7 @@ export default function LikesPage() {
       <main className="container" style={{ paddingBottom: "3rem" }}>
         <div className="page-head">
           <div>
-            <h1>Likes you</h1>
+            <h1>Introduction requests</h1>
             <p className="meta">People who already want to connect.</p>
           </div>
         </div>
@@ -89,13 +89,13 @@ export default function LikesPage() {
             {data.likes.length === 0 ? (
               <div className="empty-state">
                 <h2>No likes yet</h2>
-                <p>Keep discovering — or refresh your Needs Profile so the right people find you.</p>
+                <p>Keep discovering — or refresh your Compatibility DNA so the right people find you.</p>
                 <div className="hero-cta">
                   <Link className="btn" href="/discover">
                     Open Discover
                   </Link>
-                  <Link className="btn secondary" href="/onboarding">
-                    Edit needs
+                  <Link className="btn secondary" href="/compatibility">
+                    Edit DNA
                   </Link>
                 </div>
               </div>

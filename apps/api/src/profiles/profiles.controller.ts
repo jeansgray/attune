@@ -14,6 +14,8 @@ import {
 import { FileInterceptor } from "@nestjs/platform-express";
 import {
   UpdateProfileSchema,
+  DnaProfileSchema,
+  type DnaProfileInput,
   UpsertNeedsSchema,
   UpsertPromptSchema,
 } from "@attune/shared";
@@ -106,6 +108,21 @@ export class ProfilesController {
   @Delete("me/prompts/:id")
   deletePrompt(@CurrentUser() user: AuthUser, @Param("id") id: string) {
     return this.profiles.deletePrompt(user.userId, id);
+  }
+
+  @Get("me/dna")
+  getDna(@CurrentUser() user: AuthUser) {
+    return this.profiles.getDna(user.userId);
+  }
+
+  @Post("me/dna")
+  saveDna(@CurrentUser() user: AuthUser, @Body(new ZodValidationPipe(DnaProfileSchema)) body: DnaProfileInput) {
+    return this.profiles.saveDna(user.userId, body);
+  }
+
+  @Delete("me/dna")
+  deleteDna(@CurrentUser() user: AuthUser) {
+    return this.profiles.deleteDna(user.userId);
   }
 
   @Get(":userId")

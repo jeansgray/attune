@@ -19,7 +19,7 @@ export class AuthService {
   ) {}
 
   async register(input: RegisterInput) {
-    const existing = await this.prisma.user.findUnique({ where: { email: input.email } });
+    const existing = await this.prisma.user.findUnique({ where: { email: input.email.toLowerCase() } });
     if (existing) throw new ConflictException("Email already registered");
 
     const passwordHash = await bcrypt.hash(input.password, 10);
@@ -27,13 +27,13 @@ export class AuthService {
       data: {
         email: input.email.toLowerCase(),
         passwordHash,
+        termsAcceptedAt: new Date(),
+        termsVersion: "2026-12-28",
         profile: {
           create: {
             displayName: input.displayName,
             birthYear: input.birthYear,
-            photoUrls: [
-              `https://api.dicebear.com/9.x/lorelei/svg?seed=${encodeURIComponent(input.displayName)}&backgroundColor=d7ebe4`,
-            ],
+            photoUrls: [],
           },
         },
       },
