@@ -1,0 +1,70 @@
+name: Capture genuine iPhone native screenshot
+on:
+  push:
+    branches: [release/ios-screenshot-capture]
+    paths: ['.github/workflows/ios-screenshot-capture.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshot:
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare native project
+        run: |
+          pnpm install --frozen-lockfile --filter @attune/mobile...
+          pnpm --filter @attune/shared build
+          cd apps/mobile
+          pnpm exec expo prebuild --platform ios --no-install
+          cd ios
+          pod install
+      - name: Select real medium-display iPhone simulator
+        run: |
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/sims.json"
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import os,json
+          devices=json.load(open(os.environ['RUNNER_TEMP']+'/sims.json'))['devices']
+          for name in ('iPhone 17 Pro','iPhone 17','iPhone 16 Pro','iPhone 16','iPhone 15 Pro','iPhone 15'):
+              matches=[d for group in devices.values() for d in group if d['name']==name and d.get('isAvailable')]
+              if matches:
+                  print('SIM_ID='+matches[-1]['udid'])
+                  break
+          else:
+              raise SystemExit('No compatible medium-display simulator available')
+          PY
+      - name: Build the real app for iOS Simulator
+        run: |
+          xcrun simctl boot "$SIM_ID"
+          xcrun simctl bootstatus "$SIM_ID" -b
+          cd apps/mobile/ios
+          WORKSPACE=$(find . -maxdepth 1 -name '*.xcworkspace' -print -quit)
+          xcodebuild -workspace "$WORKSPACE" -scheme Attune -configuration Release -sdk iphonesimulator -destination "id=$SIM_ID" -derivedDataPath "$RUNNER_TEMP/attune-ios" CODE_SIGNING_ALLOWED=NO build
+      - name: Capture actual native app UI
+        run: |
+          APP=$(find "$RUNNER_TEMP/attune-ios/Build/Products/Release-iphonesimulator" -maxdepth 1 -name 'Attune.app' -print -quit)
+          test -d "$APP"
+          xcrun simctl status_bar "$SIM_ID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
+          xcrun simctl install "$SIM_ID" "$APP"
+          xcrun simctl launch "$SIM_ID" app.attune.dating
+          sleep 15
+          mkdir -p screenshots
+          xcrun simctl io "$SIM_ID" screenshot screenshots/attune-native-welcome.png
+          sips -g pixelWidth -g pixelHeight screenshots/attune-native-welcome.png
+          python3 - <<'PY'
+          import struct
+          with open('screenshots/attune-native-welcome.png','rb') as f:
+              f.read(16); w,h=struct.unpack('>II',f.read(8))
+          assert (w,h) in [(1179,2556),(1206,2622)], (w,h)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: attune-ios-native-screenshots
+          path: screenshots/
+          retention-days: 2
