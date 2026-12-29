@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from "@nestjs/common";
 import { SkipThrottle } from "@nestjs/throttler";
-import { FREE_DAILY_LIKES, PLUS_PRODUCTS, type PlusProductKey } from "@attune/shared";
+import { FREE_DAILY_LIKES, PLUS_FEATURES, PLUS_PRODUCTS, type PlusProductKey } from "@attune/shared";
 import type { Request } from "express";
 import { CurrentUser, type AuthUser } from "../auth/current-user.decorator";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
@@ -30,11 +30,7 @@ export class BillingController {
     return {
       freeDailyLikes: FREE_DAILY_LIKES,
       products: PLUS_PRODUCTS,
-      features: [
-        "Unlimited likes",
-        "See who liked you",
-        "Advanced needs filters",
-      ],
+      features: PLUS_FEATURES,
     };
   }
 

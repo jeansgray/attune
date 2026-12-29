@@ -1,97 +1,12 @@
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
-import {
-  FlatList,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
-import { api, getToken } from "@/lib/api";
+import { useLocalSearchParams,useRouter } from "expo-router";
+import { useEffect,useState } from "react";
+import { Alert,FlatList,KeyboardAvoidingView,Platform,Text,TextInput,View } from "react-native";
+import { api,getToken } from "@/lib/api";
+import { Button,ErrorText,ui } from "@/components/ui";
 import { colors } from "@/lib/theme";
-
-type Message = { id: string; senderId: string; body: string };
-
-export default function Chat() {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const router = useRouter();
-  const [me, setMe] = useState("");
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [body, setBody] = useState("");
-
-  useEffect(() => {
-    if (!getToken()) {
-      router.replace("/login");
-      return;
-    }
-    (async () => {
-      const meRes = await api<{ id: string }>("/auth/me");
-      setMe(meRes.id);
-      const res = await api<{ messages: Message[] }>(`/matches/${id}/messages`);
-      setMessages(res.messages);
-    })().catch(() => undefined);
-  }, [id, router]);
-
-  async function send() {
-    if (!body.trim()) return;
-    const msg = await api<Message>(`/matches/${id}/messages`, {
-      method: "POST",
-      body: JSON.stringify({ body }),
-    });
-    setMessages((m) => [...m, msg]);
-    setBody("");
-  }
-
-  return (
-    <View style={styles.wrap}>
-      <FlatList
-        data={messages}
-        keyExtractor={(m) => m.id}
-        contentContainerStyle={{ gap: 8, paddingBottom: 12 }}
-        renderItem={({ item }) => (
-          <View style={[styles.bubble, item.senderId === me ? styles.mine : styles.theirs]}>
-            <Text style={styles.text}>{item.body}</Text>
-          </View>
-        )}
-      />
-      <View style={styles.composer}>
-        <TextInput
-          style={styles.input}
-          value={body}
-          onChangeText={setBody}
-          placeholder="Say what you mean…"
-          placeholderTextColor={colors.muted}
-        />
-        <Pressable style={styles.btn} onPress={() => void send()}>
-          <Text style={styles.btnText}>Send</Text>
-        </Pressable>
-      </View>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  wrap: { flex: 1, backgroundColor: colors.bg, padding: 16 },
-  bubble: { padding: 12, borderRadius: 12, maxWidth: "85%" },
-  mine: { alignSelf: "flex-end", backgroundColor: "#4f7f7259" },
-  theirs: { alignSelf: "flex-start", backgroundColor: colors.panel },
-  text: { color: colors.ink },
-  composer: { flexDirection: "row", gap: 8, alignItems: "center" },
-  input: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: "rgba(232,240,234,0.16)",
-    backgroundColor: colors.panel,
-    color: colors.ink,
-    borderRadius: 12,
-    padding: 12,
-  },
-  btn: {
-    backgroundColor: colors.sage,
-    borderRadius: 999,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
-  btnText: { color: "#0d1512", fontWeight: "700" },
-});
+type Message={id:string;senderId:string;body:string};type Match={userAId:string;userBId:string};
+export default function Chat(){const {id}=useLocalSearchParams<{id:string}>();const router=useRouter();const [me,setMe]=useState("");const [other,setOther]=useState("");const [messages,setMessages]=useState<Message[]>([]);const [body,setBody]=useState("");const [error,setError]=useState("");const [busy,setBusy]=useState(false);
+ useEffect(()=>{if(!getToken()){router.replace("/login");return}let live=true;async function refresh(){try{const u=await api<{id:string}>("/auth/me");const r=await api<{messages:Message[];match:Match}>(`/matches/${id}/messages`);if(live){setMe(u.id);setOther(r.match.userAId===u.id?r.match.userBId:r.match.userAId);setMessages(r.messages)}}catch(e){if(live)setError(e instanceof Error?e.message:"Could not load conversation")}}void refresh();const timer=setInterval(()=>void refresh(),10000);return()=>{live=false;clearInterval(timer)}},[id,router]);
+ async function send(){if(!body.trim()||busy)return;setBusy(true);setError("");try{const msg=await api<Message>(`/matches/${id}/messages`,{method:"POST",body:JSON.stringify({body:body.trim()})});setMessages(m=>m.some(x=>x.id===msg.id)?m:[...m,msg]);setBody("")}catch(e){setError(e instanceof Error?e.message:"Send failed")}finally{setBusy(false)}}
+ function safety(){if(!other)return;Alert.alert("Safety options","",[{text:"Cancel",style:"cancel"},{text:"Report",onPress:()=>router.push({pathname:"/report",params:{userId:other}})},{text:"Block",style:"destructive",onPress:()=>void api("/safety/block/"+other,{method:"POST"}).then(()=>router.replace("/matches")).catch(e=>setError(e.message))}])}
+ return <KeyboardAvoidingView style={[ui.page,{padding:16,gap:10}]} behavior={Platform.OS==="ios"?"padding":undefined} keyboardVerticalOffset={90}><Text style={ui.link} onPress={safety}>Report or block</Text><ErrorText message={error}/><FlatList data={messages} keyExtractor={m=>m.id} renderItem={({item})=><View style={{alignSelf:item.senderId===me?"flex-end":"flex-start",backgroundColor:item.senderId===me?"#304b40":colors.panel,borderRadius:14,padding:12,maxWidth:"85%",marginVertical:4}}><Text style={ui.text}>{item.body}</Text></View>}/><TextInput accessibilityLabel="Message" style={ui.input} placeholder="Write a message" placeholderTextColor={colors.muted} value={body} onChangeText={setBody} maxLength={2000}/><Button title="Send" onPress={()=>void send()} disabled={!body.trim()||!other} busy={busy}/></KeyboardAvoidingView>}

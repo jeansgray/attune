@@ -1,69 +1,30 @@
-# Attune — App Store & Play launch checklist
+# Attune 0.2 — Native store launch
+## Implemented
+- Native iOS and Android app with the same production Railway API and data as attune.company.
+- Adult registration, real sign-in, secure local token, editable photo profile, private Compatibility DNA guided questions and optional user-approved ChatGPT JSON import, mutual introductions, incoming requests, matches, messaging, report/block, settings, data/account deletion.
+- App Store and Play native recurring purchases via RevenueCat, localized store price, stable Attune user ID, restore purchases, server-confirmed entitlement; no fake development grant or Stripe checkout in native.
+- Expo SDK 55 / React Native 0.83, app identifier app.attune.dating on both platforms, brand icon and splash, EAS production build config. Android store target API 36; use an EAS Xcode 26+ image for iOS.
+- Web remains on Stripe and is free to use while the separate merchant review is pending.
 
-## What the code already supports
-- Freemium: 5 likes/day free
-- Attune Plus: unlimited likes, see who liked you, advanced filters, slight discover priority
-- Web billing via Stripe Checkout + Customer Portal + webhooks
-- Mobile billing via RevenueCat (Apple/Google) + RevenueCat webhook → API
-- Privacy Policy `/privacy` and Terms `/terms`
-- EAS config in `apps/mobile/eas.json`
+## Accounts and release gates
+1. Confirm existing Apple Developer Program and App Store Connect owner access, or enroll ($99/year US; identity/account verification and terms). Create the Attune record with bundle ID app.attune.dating only if it does not already exist.
+2. Confirm existing Google Play Console developer account or register ($25 US one-time; owner identity/device verification and terms). Create the Attune record with package app.attune.dating only if not already present. Newly created personal accounts need a closed test with at least 12 opted-in testers for a continuous 14 days before production access.
+3. Authenticate to the owner's Expo account using EAS CLI; run eas init in apps/mobile; preserve its real project ID and owner. Set EXPO_PUBLIC_REVENUECAT_API_KEY_IOS and EXPO_PUBLIC_REVENUECAT_API_KEY_ANDROID in the EAS production environment, not user chat or a public repository. They are public SDK keys, not secret API keys.
+4. Create App Store and Play subscription products attune_plus_monthly and attune_plus_yearly with intended US prices $14.99/month and $99.99/year; the stores' localized displayed prices are authoritative. Link the two stores to RevenueCat and use the offering's monthly and annual packages attached to entitlement attune_plus. Configure RevenueCat webhook https://api-production-c450d.up.railway.app/api/billing/revenuecat using a strong Authorization header secret; put the exact header in Railway REVENUECAT_WEBHOOK_AUTH. Configure separate sandbox test environment for end-to-end sandbox purchase tests. Production API rejects sandbox events and non-Attune products/entitlements.
+5. Owner completes banking, tax, financial agreements, identity and content/age rating questionnaires in both stores. Do not fabricate answers. Google Play requires dating apps to block minors via Console tools. App Store review requires proper age rating, functional UGC moderation, reporting/blocking and account deletion. Implement and operate a real moderation/report response process before submission; do not claim identity or background verification, human moderation coverage, or guaranteed safety. Review public child-safety standards/policy, designated point of contact, and Google disclosures. Verify app review credentials and sample accounts using a controlled test environment; never publish demo accounts in production.
+6. Validate app on actual iOS and Android devices, with permissions, registration/photo upload, native billing/restore/cancellation, safety actions, deletion. Capture genuine screenshots from these final builds. Complete privacy/data safety labels and account deletion website link (support page). Verify all support contact channels work.
+7. Build signed binaries: cd apps/mobile; npx eas-cli@latest whoami; npx eas-cli@latest init; pnpm preflight; npx eas-cli@latest build --platform all --profile production. EAS auto-increments build numbers. First Android upload may require manual Play Console internal-track upload; then EAS submit with authorized credentials. iOS EAS submit uploads to App Store Connect/TestFlight, not a public release; submit for review after listing, screenshots, IAP products and review tests are complete. Do not auto-publish before approval.
+8. Store distribution and Stripe review are distinct. Native subscriptions depend on Apple/Play/RevenueCat instead of web Stripe. Do not claim payment is operational until real store configuration and sandbox validation are complete.
 
-## Accounts you must create (cannot be skipped)
-1. **Apple Developer Program** — https://developer.apple.com ($99/year)
-2. **App Store Connect** — create app `Attune`, bundle id `app.attune.dating`
-3. **Google Play Console** — https://play.google.com/console ($25 once)
-4. **Stripe** — https://dashboard.stripe.com (web subscriptions)
-5. **RevenueCat** — https://www.revenuecat.com (unify Apple/Google entitlements)
-6. **Expo / EAS** — `npx eas login` then `npx eas init` in `apps/mobile`
+## Listing text
+Name: Attune
+Subtitle: Meet someone who gets you
+Category: Lifestyle / Social Networking
+Description: Attune helps adults find meaningful connections through compatibility, not endless swiping. Create an editable Compatibility DNA using a guided questionnaire or an optional structured draft generated by ChatGPT that you personally review. No private conversation transcripts are uploaded. Discover mutually eligible introductions, see explanations of compatibility, and chat after both people express interest. Free members can make limited daily introductions. Attune Plus offers unlimited introductions and the ability to see incoming requests. Scores are estimates, not predictions or guarantees.
+Support: https://attune.company/support
+Privacy: https://attune.company/privacy
+Terms: https://attune.company/terms
+Acceptable use: https://attune.company/aup
 
-## Products to create
-| Product ID | Price | Platforms |
-|------------|-------|-----------|
-| `attune_plus_monthly` | $14.99/mo | App Store, Play, Stripe |
-| `attune_plus_yearly` | $99.99/yr | App Store, Play, Stripe |
-
-Map Stripe Price IDs into:
-- `STRIPE_PRICE_MONTHLY`
-- `STRIPE_PRICE_YEARLY`
-
-In RevenueCat, create entitlement `attune_plus` attached to both products. Webhook URL:
-`https://YOUR_API/api/billing/revenuecat`
-
-Stripe webhook URL:
-`https://YOUR_API/api/billing/stripe/webhook`
-Events: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`
-
-## Build & submit (iOS)
-```bash
-cd apps/mobile
-npx eas init
-npx eas build --platform ios --profile production
-npx eas submit --platform ios --profile production
-```
-
-## App Store listing (copy ready to paste)
-
-**Name:** Attune  
-**Subtitle:** Friends & dating for ND connection  
-**Category:** Lifestyle / Social Networking  
-**Age:** 17+ (frequent/intense mature themes — dating)
-
-**Promotional text:**
-Make friends or find romance — matched on sensory needs, communication, and social energy.
-
-**Description:**
-Attune helps neurodivergent adults find friendship and romance. Create a Needs Profile covering communication, sensory preferences, social battery, and intent (friends, queerplatonic, slow-burn, romance, or exploring). Discover people ranked by real compatibility. Free members get daily likes; Attune Plus unlocks unlimited likes and who liked you.
-
-**Keywords:**
-neurodivergent,friendship,dating,autism,adhd,audhd,sensory,compatibility,making friends
-
-**Support URL:** https://attune.company/support  
-**Privacy URL:** https://attune.company/privacy  
-
-## Before review
-- [x] Support POC: `support@attune.company` (also `privacy@`, `safety@` on `/support`)
-- [ ] Host production API + web on HTTPS
-- [ ] Turn off `ALLOW_DEV_BILLING` in production
-- [ ] Add real app icon / screenshots (6.7" + 6.5" iPhone)
-- [ ] Complete App Privacy nutrition labels (photos, messages, purchases)
-- [ ] Age rating questionnaire answered accurately
+## Current validation
+JavaScript/Hermes exports for both iOS and Android and TypeScript validation run in CI. They are not signed store binaries, real device tests, store approval, or verified IAP purchases. Local EAS CLI requires authenticated Expo access before signed builds are possible.

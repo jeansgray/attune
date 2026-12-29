@@ -1,26 +1,7 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useEffect,useState } from "react";
+import { ActivityIndicator,View } from "react-native";
+import { restoreToken } from "@/lib/api";
 import { colors } from "@/lib/theme";
-
-export default function RootLayout() {
-  return (
-    <>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: colors.bg },
-          headerTintColor: colors.ink,
-          contentStyle: { backgroundColor: colors.bg },
-          headerTitleStyle: { fontWeight: "700" },
-        }}
-      >
-        <Stack.Screen name="index" options={{ title: "Attune" }} />
-        <Stack.Screen name="login" options={{ title: "Log in" }} />
-        <Stack.Screen name="discover" options={{ title: "Discover" }} />
-        <Stack.Screen name="matches" options={{ title: "Matches" }} />
-        <Stack.Screen name="plus" options={{ title: "Attune Plus" }} />
-        <Stack.Screen name="chat/[id]" options={{ title: "Chat" }} />
-      </Stack>
-    </>
-  );
-}
+export default function RootLayout(){const [ready,setReady]=useState(false);useEffect(()=>{void restoreToken().finally(()=>setReady(true))},[]);if(!ready)return <View style={{flex:1,justifyContent:"center",backgroundColor:colors.bg}}><ActivityIndicator color={colors.sage}/></View>;return <><StatusBar style="light"/><Stack screenOptions={{headerStyle:{backgroundColor:colors.bg},headerTintColor:colors.ink,contentStyle:{backgroundColor:colors.bg},headerTitleStyle:{fontWeight:"700"}}}><Stack.Screen name="index" options={{title:"Attune"}}/><Stack.Screen name="login" options={{title:"Log in"}}/><Stack.Screen name="register" options={{title:"Join Attune"}}/><Stack.Screen name="onboarding" options={{title:"Your profile"}}/><Stack.Screen name="compatibility" options={{title:"Your DNA"}}/><Stack.Screen name="discover" options={{title:"Introductions",headerBackVisible:false}}/><Stack.Screen name="matches" options={{title:"Matches"}}/><Stack.Screen name="incoming" options={{title:"Incoming"}}/><Stack.Screen name="plus" options={{title:"Attune Plus"}}/><Stack.Screen name="settings" options={{title:"Settings"}}/><Stack.Screen name="report" options={{title:"Safety report"}}/><Stack.Screen name="chat/[id]" options={{title:"Chat"}}/></Stack></>}
